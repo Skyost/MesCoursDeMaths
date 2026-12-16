@@ -32,7 +32,7 @@ const setupDocument = async () => {
   for (const dotLine of dotLines) {
     const katexHtml = dotLine.closest<HTMLElement>('.katex-html')
     const katex = katexHtml?.closest<HTMLElement>('.katex')
-    const base = dotLine?.closest<HTMLElement>('.base')
+    const base = dotLine.closest<HTMLElement>('.katex-base, .base')
     if (!katex || !katexHtml || !base) {
       continue
     }
@@ -48,19 +48,18 @@ const setupDocument = async () => {
       parentEnclosing.replaceWith(element)
     }
     else {
-      const baseCount = katex.getElementsByTagName('base').length
-      const parentText = katex.parentElement?.textContent
-      const katexText = katex.textContent
-      if (parentText && katexText) {
-        const index = parentText.indexOf(katexText)
-        if (index !== -1) {
-          const after = parentText.substring(index + katexText.length)
-          if (after === '.') {
-            katex.nextSibling?.remove()
-          }
-        }
+      const next = katex.nextSibling
+      if (next?.nodeType === Node.TEXT_NODE && next.textContent === '.' && !next.nextSibling) {
+        next.remove()
       }
-      if (baseCount <= 1) {
+
+      // KaTeX can group several blanks or other symbols in the same base.
+      if (base.textContent || base.querySelectorAll('.dotline').length > 1) {
+        base.style.display = 'contents'
+        base.style.whiteSpace = 'normal'
+        dotLine.replaceWith(element)
+      }
+      else if (base.matches(':only-child')) {
         katex.replaceWith(element)
       }
       else {
