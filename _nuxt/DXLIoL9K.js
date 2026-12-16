@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{_ as e,n as t,r as n,s as r,t as i,y as a}from"./s__8xi_U.js";import{Ft as o,St as s,Tt as c,at as l,dt as u,lt as d,n as f,qt as p}from"#entry";var m=u({__name:`default`,setup(u){let m=a();return(a,u)=>(s(),l(f,{"data-bs-theme":p(m)},{default:o(()=>[d(e,{color:p(m)===`light`?`#f2f4f6`:`white`},null,8,[`color`]),d(r),d(n),d(t,null,{default:o(()=>[c(a.$slots,`default`)]),_:3}),d(i)]),_:3},8,[`data-bs-theme`]))}});export{m as default};
