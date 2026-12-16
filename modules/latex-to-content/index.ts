@@ -4,7 +4,6 @@ import fs from 'fs'
 import path from 'path'
 import { addServerHandler, createResolver, defineNuxtModule, addPrerenderRoutes, useLogger, type Resolver } from '@nuxt/kit'
 import {
-  KatexRenderer,
   LatexChecksumsCalculator, LatexImageExtractorInDirectory,
   LatexIncludeCommand, PandocCommand, PandocTransformer, SvgGenerator
 } from 'that-latex-lib'
@@ -13,6 +12,7 @@ import debug from '../../app/site/debug'
 import { getGradeRoute, getLessonRoute } from '../../app/site/lessons'
 import type { Grade, GradeWithResources, Lesson, LessonContent, LinkedResource } from '../../app/types'
 import { storageKey } from './common'
+import { KatexRendererWithMacros } from './katex-renderer'
 import defaultOptions, { type ModuleOptions } from './options'
 import type { ModuleOptions as ContentDownloaderModuleOptions } from '../content-downloader/options'
 import type { ModuleOptions as LatexPdfGeneratorModuleOptions } from '../latex-pdf-generator/options'
@@ -687,37 +687,5 @@ class TikzPictureImageExtractor extends LatexImageExtractorInDirectory {
         )
       )
     )
-  }
-}
-
-/**
- * A math renderer with some custom macros.
- */
-class KatexRendererWithMacros extends KatexRenderer {
-  constructor() {
-    super(
-      {
-        macros: {
-          '\\parallelslant': '\\mathbin{\\!/\\mkern-5mu/\\!}',
-          '\\ensuremath': '#1',
-          '\\expandeddotline': '\\htmlClass{dotline}{}',
-          '\\sizeddotline': '\\htmlStyle{width: #1}{\\expandeddotline}',
-          '\\num': '#1'
-        }
-      }
-    )
-  }
-
-  override filterUnknownSymbols(math: string): string {
-    const formatNumber = (raw: string): string => {
-      const parts = raw.split(/[.,]/)
-      parts[0] = parts[0]!.replace(/\B(?=(\d{3})+(?!\d))/g, '\\;')
-      return parts.length > 1 ? `${parts[0]},{${parts[1]}}` : parts[0]
-    }
-    return super.filterUnknownSymbols(math)
-      .replace(/\\num\{([0-9][0-9., ]*)}/g, (_, digits) => formatNumber(digits))
-      .replace(/(\\left *|\\right *)*\\VERT/g, '$1 | $1 | $1 |')
-      .replace(/\\overset{(.*)}&{(.*)}/g, '&\\overset{$1}{$2}')
-      .replaceAll('\\sizeddotline{}', '\\expandeddotline')
   }
 }

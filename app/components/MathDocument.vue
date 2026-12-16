@@ -28,54 +28,6 @@ const setupDocument = () => {
     wrapper.appendChild(table)
   }
 
-  const dotLines = root.value!.querySelectorAll<HTMLElement>('.dotline')
-  for (const dotLine of dotLines) {
-    const katexHtml = dotLine.closest<HTMLElement>('.katex-html')
-    const katex = katexHtml?.closest<HTMLElement>('.katex')
-    const base = dotLine.closest<HTMLElement>('.katex-base, .base')
-    if (!katex || !katexHtml || !base) {
-      continue
-    }
-
-    const parentEnclosing = dotLine.parentElement?.closest<HTMLElement>('.enclosing')
-    const element = document.createElement('span')
-    element.classList.add('dotline')
-    if (parentEnclosing && parentEnclosing.style.width) {
-      element.style.width = parentEnclosing.style.width
-    }
-
-    if (parentEnclosing) {
-      parentEnclosing.replaceWith(element)
-    }
-    else {
-      const next = katex.nextSibling
-      if (next?.nodeType === Node.TEXT_NODE && next.textContent === '.' && !next.nextSibling) {
-        next.remove()
-      }
-
-      // KaTeX can group several blanks or other symbols in the same base.
-      if (base.textContent || base.querySelectorAll('.dotline').length > 1) {
-        base.style.display = 'contents'
-        base.style.whiteSpace = 'normal'
-        dotLine.replaceWith(element)
-      }
-      else if (base.matches(':only-child')) {
-        katex.replaceWith(element)
-      }
-      else {
-        base.replaceWith(element)
-      }
-    }
-
-    const parent = element.parentElement
-    if (parent?.tagName === 'P') {
-      const isDotlineParagraph = parent.children.length === 2 && parent.firstElementChild?.tagName === 'BR' && parent.lastElementChild === element
-      if (isDotlineParagraph) {
-        parent.classList.add('dotline-paragraph')
-      }
-    }
-  }
-
   const exercises = root.value!.querySelectorAll<HTMLElement>('.bubble-exercise')
   let scrollCollapse
   for (let i = 0; i < exercises.length; i++) {
@@ -328,16 +280,21 @@ onMounted(setupDocument)
       margin-bottom: 0.5rem;
     }
 
-    .dotline-paragraph {
+    p:has(> br:first-child + .dotline:last-child) {
       width: 100%;
     }
 
     .dotline {
       display: inline-block;
       min-height: 1.5em;
-      width: 100%;
+      width: var(--dotline-width, 100%);
       margin-right: 0.25rem;
       border-bottom: 1.5px dotted var(--bs-body-color);
+
+      // Keep the spacing of blanks that used to inherit KaTeX's font size.
+      &.dotline-math {
+        font-size: 1.21em;
+      }
     }
 
     .framed {
