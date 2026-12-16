@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import html2canvas from 'html2canvas'
-import { loadIcon } from '@iconify/vue'
 
 withDefaults(defineProps<{
   title: string
@@ -11,13 +10,14 @@ withDefaults(defineProps<{
 })
 
 const root = ref<HTMLElement | null>(null)
+const printButtons = ref<HTMLElement[]>([])
 
 const route = useRoute()
 
 const { show } = useToggle('image-modal')
 const imageModalImage = ref<HTMLImageElement | null>(null)
 
-const setupDocument = async () => {
+const setupDocument = () => {
   const tables = root.value!.querySelectorAll<HTMLElement>('table')
   for (const table of tables) {
     table.classList.add('table', 'table-bordered', 'table-hover')
@@ -77,14 +77,6 @@ const setupDocument = async () => {
   }
 
   const exercises = root.value!.querySelectorAll<HTMLElement>('.bubble-exercise')
-  let printIconHtml = ''
-  try {
-    const printIcon = await loadIcon('bi:printer-fill')
-    printIconHtml = `<svg height="${printIcon.height}" width="${printIcon.width}" aria-hidden="true">${printIcon.body}</svg>`
-  }
-  catch (exception) {
-    console.error(exception)
-  }
   let scrollCollapse
   for (let i = 0; i < exercises.length; i++) {
     const exercise = exercises[i]
@@ -136,8 +128,8 @@ const setupDocument = async () => {
         }, 100)
       }
     }
-    print.innerHTML = `${printIconHtml} Imprimer`
     exercise!.parentNode?.insertBefore(print, exercise!.nextSibling)
+    printButtons.value.push(print)
     exercise!.style.marginBottom = 'calc(1.6em + 1.5rem)'
   }
   if (scrollCollapse) {
@@ -170,6 +162,16 @@ onMounted(setupDocument)
       class="math-document-content"
       v-html="body"
     />
+    <teleport
+      v-for="(button, index) in printButtons"
+      :key="index"
+      :to="button"
+    >
+      <icon
+        name="bi:printer-fill"
+        size="16"
+      /> Imprimer
+    </teleport>
     <b-modal
       id="image-modal"
       title="Image"
