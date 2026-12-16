@@ -1,4 +1,4 @@
-import type { Grade, Lesson } from '~/types'
+import type { Grade, Lesson } from '../types'
 
 /**
  * Returns the URL to a given grade.

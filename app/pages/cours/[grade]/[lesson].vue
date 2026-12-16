@@ -23,6 +23,9 @@ const { data: lessonContent, status: lessonStatus, error: lessonError } = await 
 
 useNavigationEntry(gradesNavigationEntry)
 const onMathDocumentMounted = () => {
+  if (!grade.value || !lessonContent.value) {
+    return
+  }
   useNavigationEntry(gradeNavigationEntry(grade.value))
   useNavigationEntry(lessonNavigationEntry(grade.value, lessonContent.value))
 }

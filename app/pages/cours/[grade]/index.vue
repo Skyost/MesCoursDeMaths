@@ -23,7 +23,11 @@ useNavigationEntry(gradesNavigationEntry)
 
 const otherResourcesModal = ref<boolean>(false)
 
-const onGradeControlsMounted = () => useNavigationEntry(gradeNavigationEntry(grade.value))
+const onGradeControlsMounted = () => {
+  if (grade.value) {
+    useNavigationEntry(gradeNavigationEntry(grade.value))
+  }
+}
 
 const title = computed<string>(() => grade.value ? `Cours de ${grade.value.name}` : 'Liste des cours')
 usePageHead({ title })

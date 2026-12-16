@@ -1,17 +1,12 @@
 import { storageKey } from './common'
-import { defineEventHandler, createError } from 'h3'
-import { useStorage } from 'nitropack/runtime/internal/storage'
+import { createError, defineHandler, getRouterParams } from 'nuxt/server'
+import { useStorage } from 'nitropack/runtime'
 
-export default defineEventHandler(async (event) => {
-  const params = event.context.params
+export default defineHandler(async (event) => {
+  const { grade, lesson } = getRouterParams(event)
   let filePath = 'index.json'
-  if (params?.grade) {
-    if (params?.lesson) {
-      filePath = `${params?.grade}/${params?.lesson}/index.json`
-    }
-    else {
-      filePath = `${params?.grade}/index.json`
-    }
+  if (grade) {
+    filePath = lesson ? `${grade}/${lesson}/index.json` : `${grade}/index.json`
   }
   const json = await useStorage(`assets:${storageKey}`).getItem(filePath)
   if (!json) {

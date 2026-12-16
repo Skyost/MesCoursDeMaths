@@ -387,18 +387,6 @@ onMounted(setupDocument)
         max-width: 100%;
       }
     }
-
-    // .katex-display {
-    //   margin: 0.5em 0;
-    //
-    //   > .katex {
-    //     white-space: normal;
-    //   }
-    //
-    //   > .base {
-    //     margin: 0.25em 0;
-    //   }
-    // }
   }
 
   &.red h1::after {
@@ -473,7 +461,7 @@ onMounted(setupDocument)
 
     h3 {
       color: var(--bs-headings-color);
-      border-bottom: 1px solid rgba(white, 0.15);
+      border-bottom: 1px solid rgb(255 255 255 / 15%);
     }
   }
 

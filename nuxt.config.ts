@@ -15,7 +15,7 @@ export default defineNuxtConfig({
     '~/../modules/latex-pdf-generator',
     '~/../modules/latex-to-content',
     '@bootstrap-vue-next/nuxt',
-    '@nuxtjs/google-fonts',
+    '@nuxt/fonts',
     'nuxt-link-checker',
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
@@ -50,6 +50,10 @@ export default defineNuxtConfig({
     trailingSlash: true
   },
 
+  build: {
+    transpile: ['bootstrap-vue-next']
+  },
+
   experimental: {
     defaults: {
       nuxtLink: {
@@ -63,10 +67,6 @@ export default defineNuxtConfig({
     prerender: {
       routes: ['/']
     }
-  },
-
-  build: {
-    transpile: ['bootstrap-vue-next']
   },
 
   vite: {
@@ -97,20 +97,24 @@ export default defineNuxtConfig({
     }
   },
 
-  googleFonts: {
-    display: 'swap',
-    families: {
-      Montserrat: true,
-      Raleway: true
-    }
+  fonts: {
+    provider: 'google',
+    defaults: {
+      weights: [400],
+      styles: ['normal']
+    },
+    families: [
+      { name: 'Montserrat', global: true },
+      { name: 'Raleway', global: true }
+    ]
   },
 
   icon: {
     provider: 'none',
     class: 'vue-icon',
     clientBundle: {
-      scan: true,
-    },
+      scan: true
+    }
   },
 
   linkChecker: {

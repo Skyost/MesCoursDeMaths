@@ -1,5 +1,7 @@
 import { createResolver, defineNuxtModule, useLogger } from '@nuxt/kit'
 import defaultOptions, { type ModuleOptions } from './options'
+import contentDownloaderDefaults from '../content-downloader/options'
+import latexToContentDefaults from '../latex-to-content/options'
 import * as fs from 'fs'
 import * as path from 'path'
 import type { GradeWithResources } from '../../app/types'
@@ -29,13 +31,9 @@ export default defineNuxtModule<ModuleOptions>({
     const resolver = createResolver(import.meta.url)
     const rootDirectoryPath = nuxt.options.rootDir
 
-    const dataLatexDirectoryPath = resolver.resolve(
-      rootDirectoryPath,
-      nuxt.options.contentDownloader.downloadDestinations.data,
-      nuxt.options.contentDownloader.dataLatexDirectory
-    )
-
-    const readGradeData = nuxt.options.latexToContent.readGradeData
+    const { downloadDestinations, dataLatexDirectory } = nuxt.options.contentDownloader || contentDownloaderDefaults
+    const dataLatexDirectoryPath = resolver.resolve(rootDirectoryPath, downloadDestinations.data, dataLatexDirectory)
+    const { readGradeData } = nuxt.options.latexToContent || latexToContentDefaults
 
     const files = fs.readdirSync(dataLatexDirectoryPath)
     for (const file of files) {

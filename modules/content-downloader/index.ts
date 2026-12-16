@@ -2,10 +2,10 @@
 
 import fs from 'fs'
 import path from 'path'
-import AdmZip from 'adm-zip'
 import { Octokit } from '@octokit/core'
 import { createResolver, defineNuxtModule, type Resolver, useLogger } from '@nuxt/kit'
 import debug from '../../app/site/debug'
+import { downloadDirectories } from './archive'
 import defaultOptions, { type ModuleOptions } from './options'
 
 const name = 'content-downloader'
@@ -35,11 +35,13 @@ export default defineNuxtModule<ModuleOptions>({
       latestCommitShaFilePath = resolver.resolve(rootDir, nuxt.options.commitShaFileGenerator.directory, options.latestCommitShaFilename)
     }
 
-    const previousBuildDirectories = [
-      ...options.previousBuildDirectories,
-      nuxt.options.latexPdfGenerator.destinationDirectoryName,
-      nuxt.options.latexToContent.assetsDestinationDirectoryName
-    ]
+    const previousBuildDirectories: string[] = [...options.previousBuildDirectories]
+    if (nuxt.options.latexPdfGenerator) {
+      previousBuildDirectories.push(nuxt.options.latexPdfGenerator.destinationDirectoryName)
+    }
+    if (nuxt.options.latexToContent) {
+      previousBuildDirectories.push(nuxt.options.latexToContent.assetsDestinationDirectoryName)
+    }
     await downloadPreviousBuild(
       resolver,
       rootDir,
@@ -59,7 +61,7 @@ export default defineNuxtModule<ModuleOptions>({
  * Downloads the previous build from Github pages.
  * @param resolver The resolver instance.
  * @param rootDir The source directory.
- * @param directoriesToExtract The directories to extract from the zipped previous build of the website.
+ * @param directoriesToExtract The directories to extract from the previous build of the website.
  * @param options The module options.
  * @returns Whether the download is a success.
  */
@@ -71,34 +73,16 @@ async function downloadPreviousBuild(
 ): Promise<boolean> {
   try {
     const directoryPath = resolver.resolve(rootDir, options.downloadDestinations.previousBuild)
-    if (fs.existsSync(directoryPath)) {
+    if (!directoriesToExtract.length || fs.existsSync(directoryPath)) {
       return true
     }
 
-    logger.info(`Downloading and unzipping the previous build at ${options.github.username}/${options.github.repository}@gh-pages...`)
-    // We create the Octokit instance.
-    const octokit = new Octokit()
-    const response = await octokit.request('GET /repos/{owner}/{repo}/zipball/{ref}', {
+    logger.info(`Downloading and extracting the previous build at ${options.github.username}/${options.github.repository}@gh-pages...`)
+    await downloadDirectories(new Octokit(), {
       owner: options.github.username,
       repo: options.github.repository,
       ref: 'gh-pages'
-    })
-
-    // We read the response using AdmZip.
-    const zip = new AdmZip(Buffer.from(response.data as Buffer))
-    const zipRootDir = zip.getEntries()[0]!.entryName
-
-    // We extract it to the parent folder.
-    const parentPath = path.dirname(directoryPath)
-    if (!fs.existsSync(parentPath)) {
-      fs.mkdirSync(parentPath, { recursive: true })
-    }
-    for (const previousBuildDirectory of directoriesToExtract) {
-      zip.extractEntryTo(`${zipRootDir}${previousBuildDirectory}/`, parentPath)
-    }
-
-    // Then we can rename the main entry into the destination folder name.
-    fs.renameSync(resolver.resolve(parentPath, zipRootDir), resolver.resolve(parentPath, path.basename(directoryPath)))
+    }, directoriesToExtract, directoryPath)
     logger.success('Done.')
     return true
   }
@@ -159,23 +143,12 @@ async function downloadRemoteDirectory(
 
   const directoryPath = resolver.resolve(rootDir, options.downloadDestinations.data)
   if (!fs.existsSync(directoryPath)) {
-    logger.info(`Downloading and unzipping ${options.github.username}/${options.github.dataRepository}...`)
-    const response = await octokit.request('GET /repos/{owner}/{repo}/zipball/{ref}', {
+    logger.info(`Downloading and extracting ${options.github.username}/${options.github.dataRepository}...`)
+    await downloadDirectories(octokit, {
       owner: options.github.username,
       repo: options.github.dataRepository,
       ref: 'main'
-    })
-
-    const zip = new AdmZip(Buffer.from(response.data as Buffer))
-    const zipRootDir = zip.getEntries()[0]!.entryName
-
-    const parentPath = path.dirname(directoryPath)
-    if (!fs.existsSync(parentPath)) {
-      fs.mkdirSync(parentPath, { recursive: true })
-    }
-    zip.extractEntryTo(`${zipRootDir}${options.dataLatexDirectory}/`, parentPath)
-
-    fs.renameSync(resolver.resolve(parentPath, zipRootDir), resolver.resolve(parentPath, path.basename(directoryPath)))
+    }, [options.dataLatexDirectory], directoryPath)
     logger.success('Done.')
   }
   return true

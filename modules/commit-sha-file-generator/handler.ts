@@ -1,7 +1,12 @@
 import { storageKey, filename } from './common'
-import { defineEventHandler } from 'h3'
-import { useStorage } from 'nitropack/runtime/internal/storage'
+import { defineHandler } from 'nuxt/server'
+import { useStorage } from 'nitropack/runtime'
 
-export default defineEventHandler(async () => {
-  return await useStorage(`assets:${storageKey}`).getItem(filename)
+type CommitSha = { long: string, short: string }
+
+export default defineHandler(() => {
+  return useStorage(`assets:${storageKey}`).getItem<{
+    websiteRepository: CommitSha
+    dataRepository?: CommitSha
+  }>(filename)
 })

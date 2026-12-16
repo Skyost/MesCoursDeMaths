@@ -8,7 +8,7 @@ const theme = useTheme()
     class="page-navbar"
     data-bs-theme="dark"
     toggleable="lg"
-    :variant="theme === 'light' ? 'primary' : 'black'"
+    :class="theme === 'light' ? 'bg-primary' : 'bg-black'"
   >
     <page-navbar-brand class="d-none d-lg-inline" />
     <b-navbar-toggle target="page-navbar-collapse" />

@@ -6,6 +6,7 @@ import { createResolver, defineNuxtModule, type Resolver, useLogger } from '@nux
 import { LatexChecksumsCalculator, LatexIncludeCommand, PdfGenerator } from 'that-latex-lib'
 import debug from '../../app/site/debug'
 import defaultOptions, { type ModuleOptions } from './options'
+import contentDownloaderDefaults from '../content-downloader/options'
 
 /**
  * The name of the module.
@@ -31,16 +32,9 @@ export default defineNuxtModule<ModuleOptions>({
   setup: (options, nuxt) => {
     const resolver = createResolver(import.meta.url)
     const rootDir = nuxt.options.rootDir
-    const directoryPath = resolver.resolve(
-      rootDir,
-      nuxt.options.contentDownloader.downloadDestinations.data,
-      nuxt.options.contentDownloader.dataLatexDirectory
-    )
-    const previousBuildDirectoryPath = resolver.resolve(
-      rootDir,
-      nuxt.options.contentDownloader.downloadDestinations.previousBuild,
-      options.destinationDirectoryName
-    )
+    const { downloadDestinations, dataLatexDirectory } = nuxt.options.contentDownloader || contentDownloaderDefaults
+    const directoryPath = resolver.resolve(rootDir, downloadDestinations.data, dataLatexDirectory)
+    const previousBuildDirectoryPath = resolver.resolve(rootDir, downloadDestinations.previousBuild, options.destinationDirectoryName)
     const destinationDirectoryPath = resolver.resolve(
       rootDir,
       'node_modules',

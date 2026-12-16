@@ -14,8 +14,8 @@ import type { Grade, GradeWithResources, Lesson, LessonContent, LinkedResource }
 import { storageKey } from './common'
 import { KatexRendererWithMacros } from './katex-renderer'
 import defaultOptions, { type ModuleOptions } from './options'
-import type { ModuleOptions as ContentDownloaderModuleOptions } from '../content-downloader/options'
-import type { ModuleOptions as LatexPdfGeneratorModuleOptions } from '../latex-pdf-generator/options'
+import contentDownloaderDefaults, { type ModuleOptions as ContentDownloaderModuleOptions } from '../content-downloader/options'
+import latexPdfGeneratorDefaults, { type ModuleOptions as LatexPdfGeneratorModuleOptions } from '../latex-pdf-generator/options'
 import { findLatexDocMacro, resolveLatexDocumentTitle, setLatexDocMacroTitle } from '../common/latex-document'
 import { defu } from 'defu'
 
@@ -45,7 +45,8 @@ export default defineNuxtModule<ModuleOptions>({
     const rootDirectoryPath = nuxt.options.rootDir
 
     // Process additional assets such as images.
-    const dataDirectoryPath = resolver.resolve(rootDirectoryPath, nuxt.options.contentDownloader.downloadDestinations.data)
+    const contentDownloader = nuxt.options.contentDownloader || contentDownloaderDefaults
+    const dataDirectoryPath = resolver.resolve(rootDirectoryPath, contentDownloader.downloadDestinations.data)
     const moduleDirectoryPath = resolver.resolve(rootDirectoryPath, 'node_modules', `.${name}`)
     const assetsDestinationPath = resolver.resolve(moduleDirectoryPath, options.assetsDestinationDirectoryName)
     processAssets(resolver, dataDirectoryPath, assetsDestinationPath, options)
@@ -60,7 +61,7 @@ export default defineNuxtModule<ModuleOptions>({
     logger.success(`Pointing "/${options.assetsDestinationDirectoryName}/" to "${assetsDestinationPath}".`)
 
     // Transforms .tex files into content for Nuxt.
-    const dataLatexDirectory = nuxt.options.contentDownloader.dataLatexDirectory
+    const dataLatexDirectory = contentDownloader.dataLatexDirectory
     const latexDestinationPath = resolver.resolve(moduleDirectoryPath, dataLatexDirectory)
     await processGrades(
       resolver,
@@ -68,8 +69,8 @@ export default defineNuxtModule<ModuleOptions>({
       resolver.resolve(dataDirectoryPath, dataLatexDirectory),
       latexDestinationPath,
       options,
-      nuxt.options.contentDownloader,
-      nuxt.options.latexPdfGenerator
+      contentDownloader,
+      nuxt.options.latexPdfGenerator || latexPdfGeneratorDefaults
     )
     nuxt.options.nitro.publicAssets.push({
       baseURL: `${options.latexFilesUrl}${dataLatexDirectory}/`,
@@ -568,7 +569,7 @@ const getHeader = (
   if (title) {
     header.name = title.innerHTML.trim()
     header.pageTitle = title.text.trim()
-    title.parentNode.remove()
+    title.parentNode?.remove()
   }
   else {
     header.name = documentTitle
@@ -580,7 +581,7 @@ const getHeader = (
   const number = root.querySelector('.docnumber p')
   if (number) {
     header.number = parseInt(number.innerHTML.trim())
-    number.parentNode.remove()
+    number.parentNode?.remove()
   }
 
   // Get and parse linked resources.

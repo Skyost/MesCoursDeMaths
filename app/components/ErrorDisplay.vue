@@ -36,7 +36,10 @@ const goBack = () => window.history.back()
     </Title>
     <h1 v-text="title" />
     <p>
-      Vous pouvez continuer votre navigation en allant sur <a href="#" @click.prevent="goBack">la page précédente</a>
+      Vous pouvez continuer votre navigation en allant sur <a
+        href="#"
+        @click.prevent="goBack"
+      >la page précédente</a>
       ou en allant sur <nuxt-link to="/">la page d'accueil</nuxt-link>.
       <span v-if="errorCode === 404">
         Si quelque chose devait se trouver ici, n'hésitez pas à me contacter pour me le signaler.
