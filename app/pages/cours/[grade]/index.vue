@@ -1,59 +1,36 @@
-<script lang="ts">
-import type { Grade, GradeWithLessons } from '~/types'
-import { getGradeRoute, getLessonRoute } from '~/site/lessons'
-
-export const gradeNavigationEntry = (grade: Grade) => {
-  return {
-    title: grade.name,
-    to: getGradeRoute(grade),
-    depth: 1
-  }
-}
-</script>
-
 <script setup lang="ts">
-import { gradesNavigationEntry } from '~/pages/cours/index.vue'
-import Control from '~/components/Controls/Control.vue'
+import type { GradeWithLessons } from '~/types'
+import { getLessonRoute } from '~/site/lessons'
 
 const route = useRoute()
-
 const { data: grade, status, error } = await useFetch<GradeWithLessons>(`/_api/latex/${route.params.grade}/`)
-
-useNavigationEntry(gradesNavigationEntry)
-
-const otherResourcesModal = ref<boolean>(false)
-
-const onGradeControlsMounted = () => {
-  if (grade.value) {
-    useNavigationEntry(gradeNavigationEntry(grade.value))
-  }
-}
-
-const title = computed<string>(() => grade.value ? `Cours de ${grade.value.name}` : 'Liste des cours')
+const otherResourcesModal = ref(false)
+const title = computed(() => grade.value ? `Cours de ${grade.value.name}` : 'Liste des cours')
 usePageHead({ title })
 </script>
 
 <template>
   <div>
-    <div v-if="status === 'pending'">
-      <spinner />
-    </div>
-    <div v-else-if="grade">
-      <controls @vue:mounted="onGradeControlsMounted">
-        <controls-section>
-          <control
-            to="/cours/"
-            text="Retourner à la liste des niveaux"
-          />
-          <control
-            v-if="grade.otherResources && grade.otherResources.length > 0"
-            text="Autres ressources"
-            icon-id="bi:file-earmark-text-fill"
-            @click="otherResourcesModal = !otherResourcesModal"
-          />
-        </controls-section>
-      </controls>
-      <h1 v-text="title" />
+    <spinner v-if="status === 'pending'" />
+    <div
+      v-else-if="grade"
+      :data-grade="grade.id"
+    >
+      <nuxt-link
+        class="tag mb-4"
+        to="/cours/"
+      >
+        <icon name="bi:arrow-left" /> Toutes les classes
+      </nuxt-link>
+      <h1>{{ title }}</h1>
+      <button
+        v-if="grade.otherResources?.length"
+        type="button"
+        class="action mb-3"
+        @click="otherResourcesModal = true"
+      >
+        <icon name="bi:paperclip" /> Autres ressources
+      </button>
       <b-row class="justify-content-center">
         <b-col
           v-for="lesson in grade.lessons"
@@ -65,7 +42,6 @@ usePageHead({ title })
         >
           <image-card
             :title="lesson.name"
-            :color="grade.color"
             :subtitle="`Chapitre ${lesson.number}`"
             :to="getLessonRoute(grade, lesson)"
             :image="`/images/${grade.id}/${lesson.id}-cours/image.svg`"
@@ -77,6 +53,7 @@ usePageHead({ title })
         v-model="otherResourcesModal"
         title="Autres ressources"
         size="lg"
+        header-close-label="Fermer"
         ok-only
         ok-title="Fermer"
         ok-variant="secondary"

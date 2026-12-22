@@ -64,3 +64,8 @@ export interface LessonContent extends Lesson {
    */
   body: string
 }
+
+/** Chapter navigation extracted from the rendered lesson. */
+export interface LessonPage extends LessonContent {
+  sections: { id: string, title: string }[]
+}

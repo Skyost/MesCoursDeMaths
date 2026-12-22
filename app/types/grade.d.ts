@@ -62,3 +62,6 @@ export interface Resource {
    */
   url: string
 }
+
+/** A class and its chapters, without additional resources. */
+export type CatalogueGrade = Grade & Pick<GradeWithLessons, 'lessons'>

@@ -1,4 +1,4 @@
-import { name } from './index'
+import { name } from './common'
 
 /**
  * The target URL of the commit SHA file.

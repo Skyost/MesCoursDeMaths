@@ -1,3 +1,5 @@
+export const name = 'commit-sha-file-generator'
+
 /**
  * The storage key.
  */

@@ -2,7 +2,7 @@
 
 import fs from 'fs'
 import path from 'path'
-import { addServerHandler, createResolver, defineNuxtModule, addPrerenderRoutes, useLogger, type Resolver } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, addPrerenderRoutes, useLogger, type Resolver } from '@nuxt/kit'
 import {
   LatexChecksumsCalculator, LatexImageExtractorInDirectory,
   LatexIncludeCommand, PandocCommand, PandocTransformer, SvgGenerator
@@ -11,7 +11,7 @@ import { NodeType, type HTMLElement } from 'node-html-parser'
 import debug from '../../app/site/debug'
 import { getGradeRoute, getLessonRoute } from '../../app/site/lessons'
 import type { Grade, GradeWithResources, Lesson, LessonContent, LinkedResource } from '../../app/types'
-import { storageKey } from './common'
+import { registerContent } from './register'
 import { KatexRendererWithMacros } from './katex-renderer'
 import defaultOptions, { type ModuleOptions } from './options'
 import contentDownloaderDefaults, { type ModuleOptions as ContentDownloaderModuleOptions } from '../content-downloader/options'
@@ -45,7 +45,14 @@ export default defineNuxtModule<ModuleOptions>({
     const rootDirectoryPath = nuxt.options.rootDir
 
     // Process additional assets such as images.
-    const contentDownloader = nuxt.options.contentDownloader || contentDownloaderDefaults
+    // These optional modules are absent when developing from a published export.
+    const {
+      contentDownloader = contentDownloaderDefaults,
+      latexPdfGenerator = latexPdfGeneratorDefaults
+    }: typeof nuxt.options & {
+      contentDownloader?: ContentDownloaderModuleOptions
+      latexPdfGenerator?: LatexPdfGeneratorModuleOptions
+    } = nuxt.options
     const dataDirectoryPath = resolver.resolve(rootDirectoryPath, contentDownloader.downloadDestinations.data)
     const moduleDirectoryPath = resolver.resolve(rootDirectoryPath, 'node_modules', `.${name}`)
     const assetsDestinationPath = resolver.resolve(moduleDirectoryPath, options.assetsDestinationDirectoryName)
@@ -56,6 +63,7 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.options.nitro.publicAssets.push({
       baseURL: `/${options.assetsDestinationDirectoryName}/`,
       dir: assetsDestinationPath,
+      maxAge: 0,
       fallthrough: true
     })
     logger.success(`Pointing "/${options.assetsDestinationDirectoryName}/" to "${assetsDestinationPath}".`)
@@ -70,31 +78,9 @@ export default defineNuxtModule<ModuleOptions>({
       latexDestinationPath,
       options,
       contentDownloader,
-      nuxt.options.latexPdfGenerator || latexPdfGeneratorDefaults
+      latexPdfGenerator
     )
-    nuxt.options.nitro.publicAssets.push({
-      baseURL: `${options.latexFilesUrl}${dataLatexDirectory}/`,
-      dir: latexDestinationPath,
-      fallthrough: true
-    })
-    nuxt.options.nitro.serverAssets = nuxt.options.nitro.serverAssets || []
-    nuxt.options.nitro.serverAssets.push({
-      baseName: storageKey,
-      dir: latexDestinationPath
-    })
-    addServerHandler({
-      route: `${options.latexFilesUrl}${dataLatexDirectory}/`,
-      handler: resolver.resolve(`./handler.ts`)
-    })
-    addServerHandler({
-      route: `${options.latexFilesUrl}${dataLatexDirectory}/:grade`,
-      handler: resolver.resolve(`./handler.ts`)
-    })
-    addServerHandler({
-      route: `${options.latexFilesUrl}${dataLatexDirectory}/:grade/:lesson`,
-      handler: resolver.resolve(`./handler.ts`)
-    })
-    logger.success(`Pointing "${options.latexFilesUrl}${dataLatexDirectory}/" to "${latexDestinationPath}".`)
+    registerContent(latexDestinationPath, `${options.latexFilesUrl}${dataLatexDirectory}/`)
   }
 })
 

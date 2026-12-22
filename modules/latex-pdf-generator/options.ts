@@ -116,6 +116,8 @@ const defaultOptions = {
   ignores,
   getIncludeGraphicsDirectories,
   moveFiles: !debug,
+  // Optional when developing on a machine without Ghostscript.
+  grayscale: process.env.MATHS_GRAYSCALE === 'true',
   filterFilename
 }
 

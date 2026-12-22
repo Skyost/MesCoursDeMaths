@@ -1,11 +1,3 @@
-<script lang="ts">
-export const homeNavigationEntry = {
-  title: 'Page d\'accueil',
-  to: '/',
-  depth: 0
-}
-</script>
-
 <script setup lang="ts">
 import siteMeta from '~/site/meta'
 import { usePageHead } from '~/composables/usePageHead'
@@ -56,55 +48,49 @@ const links = [
   }
 ]
 
-useNavigationEntry(homeNavigationEntry)
+const { data: grades, error } = await useCatalogue()
 usePageHead({ title: 'Accueil' })
 </script>
 
 <template>
   <div>
-    <section>
-      <h1 class="centered">
-        Bienvenue !
-      </h1>
-      <b-row>
-        <b-col
-          class="d-flex align-items-center"
-          xs="12"
-          lg="10"
+    <section class="hero">
+      <div class="wrapper">
+        <div>
+          <h1>Quel chapitre<br>cherches-tu&#8239;?</h1>
+          <p>Cours, exercices corrigés et activités de la 6<sup>e</sup> à la 1<sup>re</sup> STMG.</p>
+          <lesson-search
+            v-if="grades"
+            :grades="grades"
+          />
+        </div>
+        <img
+          src="/images/calculator.svg"
+          width="570"
+          height="414"
+          alt=""
         >
-          <div class="text-center text-md-start">
-            <p>
-              Bonjour et bienvenue sur <em>{{ siteMeta.title }}</em>. Je suis Hugo Delaunay, professeur agrégé de mathématiques, et
-              je mets sur ce petit site web tous mes cours ainsi que les ressources qui y sont rattachées.
-              Vous trouverez donc ici des cours de mathématiques, mais également des exercices corrigés, des activités de découverte,
-              des devoirs, etc.
-            </p>
-            <p>
-              Tout cela vous est accessible dès maintenant via la <nuxt-link to="/cours/">liste des cours</nuxt-link>,
-              donc allez y jeter un œil ! De plus, sachez que ce site web est totalement open-source,
-              et ses contenus peuvent tout à fait être réutilisés.
-              Pour plus d'informations, rendez-vous <a href="#licence">ci-dessous</a> !
-            </p>
-            <p class="mb-0">
-              Si vous souhaitez plus d'informations sur moi ou si vous souhaitez me contacter, vous pouvez le
-              faire sur la <nuxt-link to="/a-propos/">page dédiée</nuxt-link>.
-            </p>
-          </div>
-        </b-col>
-        <b-col
-          class="d-flex align-items-center justify-content-center"
-          xs="12"
-          lg="2"
-        >
-          <img
-            class="column-image welcome-image"
-            src="/images/index/welcome.svg"
-            alt="Bienvenue"
-          >
-        </b-col>
-      </b-row>
+      </div>
     </section>
-    <hr>
+    <section
+      v-if="grades"
+      class="levels"
+    >
+      <h2>Choisis ta classe</h2>
+      <grade-books :grades="grades" />
+    </section>
+    <error-display
+      v-else-if="error"
+      :error="error"
+    />
+    <section class="welcome">
+      <h2>Bienvenue !</h2>
+      <p>
+        Je suis <nuxt-link to="/a-propos/">Hugo Delaunay</nuxt-link>, professeur agrégé de mathématiques.
+        Je partage ici mes cours, exercices corrigés, activités et devoirs.
+        Chaque chapitre est consultable en ligne et téléchargeable en PDF.
+      </p>
+    </section>
     <section>
       <h2 class="centered">
         Liens utiles
@@ -182,22 +168,79 @@ usePageHead({ title: 'Accueil' })
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/bootstrap-mixins';
+.hero {
+  background-color: #ffe76a;
+  background-image: linear-gradient(90deg, #ad770c30 1px, transparent 1px), linear-gradient(#ad770c30 1px, transparent 1px);
+  background-size: 35px 35px;
+  border-bottom: 3px solid;
+  color: var(--ink);
+  margin-top: clamp(-50px, -3.4vw, -24px);
+  margin-inline: calc((100% - 100cqw) / 2);
+
+  .wrapper {
+    display: grid;
+    grid-template-columns: 1.13fr 1fr;
+    align-items: center;
+    gap: 2%;
+    padding-block: 20px 23px;
+  }
+
+  h1 {
+    font-size: clamp(42px, 5.65vw, 82px);
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+    margin: 0;
+  }
+
+  p {
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 600;
+    margin: 18px 0 24px;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.levels {
+  padding-block: 38px 58px;
+}
+
+.welcome {
+  padding-block: 32px;
+  border-top: 2px solid;
+}
 
 .column-image {
   width: 100%;
-  max-width: 400px;
+}
 
-  &.welcome-image {
-    margin-top: 0;
-
-    @include media-breakpoint-down(lg) {
-      margin-top: 50px;
-      max-width: 150px;
+@media (width <= 740px) {
+  .hero {
+    .wrapper {
+      display: block;
+      position: relative;
+      padding-block: 34px 29px;
     }
 
-    @include media-breakpoint-down(md) {
-      max-width: 100px;
+    img {
+      position: absolute;
+      width: 35%;
+      right: -2%;
+      top: 16px;
+    }
+
+    h1 {
+      font-size: 7vw;
+    }
+
+    p {
+      margin: 32px 0 17px;
+      text-wrap: balance;
     }
   }
 }

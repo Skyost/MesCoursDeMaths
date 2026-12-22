@@ -1,0 +1,59 @@
+<svg viewBox="0 0 570 414" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#171513"/></pattern>
+<path id="shine" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3-20 0Q-3 -3 0 -23Z"/>
+<g id="shoe">
+<path d="M-20 0 C-35 5-49 14-50 30Q-50 45-36 45H37Q44 40 39 21L31 -2Z" fill="#8eb4ff"/>
+<path d="M-46 17Q-24 13-21 38H-48Q-51 26-46 17Z" fill="white"/>
+<path d="M-50 35Q-5 38 41 34Q45 46 37 47H-43Q-53 47-50 35Z" fill="white"/>
+<path d="M-15 5l8 9M-6 2l8 9M18 28l10-10M25 29l8-8" fill="none" stroke-width="3"/>
+<rect x="-16" y="-10" width="48" height="13" rx="6" fill="white"/>
+</g>
+</defs>
+<g stroke="#171513" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<ellipse cx="273" cy="390" rx="124" ry="10" stroke="none" fill="url(#dots)"/>
+<path d="M235 245 Q245 303 188 343 M304 259Q364 341 421 286" fill="none" stroke-width="16"/>
+<use href="#shoe" transform="translate(178 337) rotate(-8)"/>
+<use href="#shoe" transform="translate(428 285) rotate(-61) scale(-1 1)"/>
+<path d="M189 147Q127 159 99 229 M357 198Q423 239 456 134" stroke-width="16" fill="none"/>
+<g transform="translate(269 163) rotate(10)">
+<rect x="-94" y="-112" width="201" height="233" rx="24" fill="#171513"/>
+<rect x="-105" y="-122" width="201" height="233" rx="24" fill="#ff95c9" stroke-width="5"/>
+<rect x="-86" y="-102" width="164" height="85" rx="12" fill="#171513"/>
+<rect x="-86" y="-96" width="158" height="79" rx="10" fill="#a3f6c6"/>
+<path d="M-69 -74L-60 -83M-68 -60L-45 -83" stroke="white" stroke-width="5"/>
+<g fill="#171513" stroke="none"><ellipse cx="-24" cy="-67" rx="6.6" ry="13"/><ellipse cx="12" cy="-67" rx="6.6" ry="13"/></g>
+<path d="M-30 -45Q-5 -19 20 -47M-34 -43l7-6M17 -51l7 6" fill="none" stroke-width="4"/>
+<ellipse cx="-49" cy="-48" rx="10" ry="5.6" fill="#ff88a9" stroke="none"/><ellipse cx="40" cy="-48" rx="10" ry="5.6" fill="#ff88a9" stroke="none"/>
+<g transform="translate(-85 -2)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">7</text></g>
+<g transform="translate(-43 -2)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">8</text></g>
+<g transform="translate(-1 -2)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">9</text></g>
+<g transform="translate(41 -2)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffe357"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">÷</text></g>
+<g transform="translate(-85 24)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">4</text></g>
+<g transform="translate(-43 24)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">5</text></g>
+<g transform="translate(-1 24)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">6</text></g>
+<g transform="translate(41 24)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffe357"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">×</text></g>
+<g transform="translate(-85 50)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">1</text></g>
+<g transform="translate(-43 50)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">2</text></g>
+<g transform="translate(-1 50)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">3</text></g>
+<g transform="translate(41 50)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffe357"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">−</text></g>
+<g transform="translate(-85 76)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">0</text></g>
+<g transform="translate(-43 76)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffffff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">.</text></g>
+<g transform="translate(-1 76)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#92beff"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">=</text></g>
+<g transform="translate(41 76)" stroke-width="2.8"><rect y="2" x="1" width="34" height="19" rx="5" fill="#171513"/><rect width="34" height="19" rx="5" fill="#ffe357"/><text x="17" y="14.8" text-anchor="middle" stroke="none" fill="#171513" font-family="DejaVu Sans" font-weight="bold" font-size="15">+</text></g>
+</g>
+<g transform="translate(451 116) rotate(10)">
+<path d="M-27 21Q-52 17-64 -7C-72-25-57-33-46-21L-34-11Q-29-8-28-19L-34-60C-37-84-15-86-11-62L-6-35C4-43 13-38 15-32C24-36 32-32 33-24Q49-21 42-1C39 10 29 17 20 23Z" fill="white"/>
+<path d="M-5-32C-13-9 4-6 11-18L15-30 M11-18C9-6 22-4 28-14L33-23M28-14Q31-3 41-9M-30-10Q-9-13-9 6" fill="none" stroke-width="3"/>
+<rect x="-28" y="16" width="53" height="16" rx="8" fill="white"/>
+</g>
+<g transform="translate(94 243) rotate(21)">
+<path d="M-22-15C-48 5-34 45-18 42Q-12 54 1 43C7 51 24 48 22 29C30 42 46 29 34 8L22-14Z" fill="white"/>
+<path d="M-19 39L-20 25M0 41L-2 26M22 30L15 17" fill="none" stroke-width="3"/>
+<rect x="-27" y="-24" width="55" height="16" rx="8" fill="white"/>
+</g>
+<use href="#shine" x="85" y="99" fill="white"/><use href="#shine" x="501" y="214" fill="#6384ff"/>
+<use href="#shine" transform="translate(49 130) scale(.53)" fill="#171513"/>
+<path d="M396 64l-16-18M416 49l-6-25M503 68l24-11M511 90l23 3M103 331l-16 13M91 313l-24 5" fill="none" stroke-width="5"/>
+<path d="M463 346l26 -3 4 22 27 -3" fill="none" stroke-width="7"/>
+</g></svg>

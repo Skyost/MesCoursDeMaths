@@ -1,11 +1,3 @@
-<script lang="ts">
-export const aboutNavigationEntry = {
-  title: 'À propos',
-  to: '/a-propos/',
-  depth: 0
-}
-</script>
-
 <script setup lang="ts">
 import siteMeta from '~/site/meta'
 import { load } from 'recaptcha-v3'
@@ -101,7 +93,6 @@ const onFormSubmit = async () => {
   }
 }
 
-useNavigationEntry(aboutNavigationEntry)
 usePageHead({ title: 'À propos' })
 </script>
 

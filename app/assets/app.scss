@@ -4,8 +4,9 @@
 // 2. Include any default variable overrides here
 @import 'colors';
 
-$headings-font-family: 'Raleway', sans-serif;
-$font-family-sans-serif: 'Montserrat', sans-serif;
+$headings-font-family: 'Archivo Black', sans-serif;
+$font-family-sans-serif: 'Archivo Variable', sans-serif;
+$headings-font-weight: 400;
 $enable-rounded: false;
 $input-bg: $light;
 $input-border-width: 1px;
@@ -52,7 +53,9 @@ html {
 }
 
 body {
+  container-type: inline-size;
   min-height: 100%;
+  font-size: 1.1rem;
 }
 
 hr {
@@ -95,4 +98,104 @@ hr {
 
 .form-floating > .form-control:focus ~ label {
   color: $primary !important;
+}
+
+:root {
+  --ink: #171513;
+  --paper: #fff;
+  --cover: var(--lemon);
+  --lemon: #ffe357;
+  --mint: #68e6b7;
+  --sky: #92beff;
+  --pink: #ff95c9;
+  --lilac: #b2a1ff;
+  --display: 'Archivo Black', sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: #fffef9;
+}
+
+[data-bs-theme='dark'] {
+  --paper: #27272c;
+  --bs-body-color: #fffef9;
+  --bs-body-bg: #19191d;
+}
+
+[data-grade='sixieme'] { --cover: #ff8177; }
+[data-grade='cinquieme'] { --cover: var(--sky); }
+[data-grade='quatrieme'] { --cover: var(--mint); }
+[data-grade='troisieme'] { --cover: var(--lemon); }
+[data-grade='seconde'] { --cover: var(--lilac); }
+[data-grade='premiere-stmg'] { --cover: var(--pink); }
+
+
+.wrapper {
+  width: min(1160px, 91%);
+  margin-inline: auto;
+}
+
+main.wrapper {
+  padding-block: clamp(24px, 3.4vw, 50px) 56px;
+  min-height: 70vh;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  margin-bottom: 0.6em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 2.7vw, 2.45rem);
+  margin-bottom: 0.65em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid #5467f6;
+  outline-offset: 4px;
+}
+
+.action, .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  padding: 0.4em 0.9em;
+  background: var(--lemon);
+  color: var(--ink);
+  border: 2px solid;
+  border-radius: 4px;
+  box-shadow: 3px 3px;
+  font-weight: 680;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.tag {
+  background: var(--cover);
+  padding: 0.25em 0.6em;
+  box-shadow: 2px 2px;
+}
+
+:is(.action, a.tag, .book, .image-card):is(:hover, :active) {
+  box-shadow: 1px 1px;
+  transform: translate(2px, 2px);
+}
+
+.modal-content {
+  border: 2px solid;
+  box-shadow: 5px 5px;
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
 }

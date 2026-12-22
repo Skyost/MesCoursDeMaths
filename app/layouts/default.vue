@@ -4,28 +4,11 @@ const theme = useUpdateTheme()
 
 <template>
   <Html :data-bs-theme="theme">
-    <nuxt-loading-indicator :color="theme === 'light' ? '#f2f4f6' : 'white'" />
+    <nuxt-loading-indicator color="#ff95c9" />
     <page-navbar />
-    <page-header />
-    <page-content>
+    <main class="wrapper">
       <slot />
-    </page-content>
+    </main>
     <page-footer />
   </Html>
 </template>
-
-<style lang="scss">
-@import '@/assets/bootstrap-mixins';
-
-@include color-mode(light) {
-  body {
-    background-color: #f8f8f8;
-  }
-}
-
-@include color-mode(dark) {
-  body {
-    background-color: black;
-  }
-}
-</style>

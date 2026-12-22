@@ -2,13 +2,8 @@ import { execSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import { addServerHandler, createResolver, defineNuxtModule, useLogger } from '@nuxt/kit'
-import { storageKey, filename } from './common'
+import { name, storageKey, filename } from './common'
 import defaultOptions, { type ModuleOptions } from './options'
-
-/**
- * The name of the commit SHA file generator module.
- */
-export const name = 'commit-sha-file-generator'
 
 /**
  * The logger instance.

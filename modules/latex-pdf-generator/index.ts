@@ -4,8 +4,8 @@ import fs from 'fs'
 import path from 'path'
 import { createResolver, defineNuxtModule, type Resolver, useLogger } from '@nuxt/kit'
 import { LatexChecksumsCalculator, LatexIncludeCommand, PdfGenerator } from 'that-latex-lib'
-import debug from '../../app/site/debug'
-import defaultOptions, { type ModuleOptions } from './options'
+import defaultOptions, { type ModuleOptions, type Variant } from './options'
+import { convertToGrayscale, needsGrayscale } from './print'
 import contentDownloaderDefaults from '../content-downloader/options'
 
 /**
@@ -107,15 +107,22 @@ const generatePdf = (
     // If the file has a .tex extension, process it to generate a PDF.
     const extension = path.extname(file)
     if (extension === '.tex') {
-      const result = generateAndCopy(resolver, filePath, previousBuildDirectory, destinationDirectoryPath, options)
-      if (result) {
-        const content = fs.readFileSync(filePath, { encoding: 'utf8' })
-        const variants = options.generateVariants(filePath, content) ?? []
+      generateAndCopy(resolver, filePath, previousBuildDirectory, destinationDirectoryPath, options)
+      const content = fs.readFileSync(filePath, { encoding: 'utf8' })
+      const variants = options.generateVariants(filePath, content) ?? []
+      if (variants.length === 0) {
+        continue
+      }
+      // The job name is used to resolve the title and links. Keep it stable
+      // across variants, including when a compilation fails.
+      try {
         for (const variant of variants) {
           fs.writeFileSync(filePath, variant.fileContent)
-          generateAndCopy(resolver, filePath, previousBuildDirectory, destinationDirectoryPath, options, variant.filename, ` (${variant.type})`)
-          fs.writeFileSync(filePath, content)
+          generateAndCopy(resolver, filePath, previousBuildDirectory, destinationDirectoryPath, options, variant)
         }
+      }
+      finally {
+        fs.writeFileSync(filePath, content)
       }
     }
   }
@@ -129,9 +136,7 @@ const generatePdf = (
  * @param previousBuildDirectory Absolute path to the directory containing previous build files.
  * @param destinationDirectoryPath Absolute path to the destination directory.
  * @param options Module options.
- * @param destinationFilename The destination directory.
  * @param variant Whether we're generating a variant.
- * @returns Whether the operation is a success.
  */
 const generateAndCopy = (
   resolver: Resolver,
@@ -139,14 +144,14 @@ const generateAndCopy = (
   previousBuildDirectory: string | null,
   destinationDirectoryPath: string,
   options: ModuleOptions,
-  destinationFilename: string | null = null,
-  variant: string | null = null
-): boolean => {
-  logger.info(`Processing "${filePath}"${variant ?? ''}...`)
+  variant?: Variant
+): void => {
+  const destinationFilename = options.filterFilename(variant?.filename ?? path.parse(filePath).name)
+  logger.info(`Processing "${filePath}" as ${destinationFilename}.pdf...`)
 
   // Generate PDF and checksums files.
   const pdfGenerator = new PdfGenerator({
-    generateIfExists: !debug,
+    generateIfExists: true,
     checksumsCalculator: new LatexChecksumsCalculator({
       latexIncludeCommands: [
         LatexIncludeCommand.includeGraphics(options.getIncludeGraphicsDirectories(filePath)),
@@ -175,42 +180,33 @@ const generateAndCopy = (
   const { wasCached, builtFilePath, checksumsFilePath } = pdfGenerator.generate(
     filePath,
     previousBuildDirectory == null ? undefined : previousBuildDirectory,
-    options.filterFilename(destinationFilename ?? path.parse(filePath).name)
+    destinationFilename
   )
 
-  // If PDF generation is successful, copy files to the destination directory.
-  if (builtFilePath) {
-    let parts = path.parse(builtFilePath)
-    let filename = destinationFilename ?? parts.name
-    const destinationFilePath = resolver.resolve(destinationDirectoryPath, options.filterFilename(filename) + parts.ext)
-    fs.mkdirSync(destinationDirectoryPath, { recursive: true })
-    fs.copyFileSync(builtFilePath, destinationFilePath)
-
-    // Optionally move files instead of copying.
-    if (options.moveFiles) {
-      fs.unlinkSync(builtFilePath)
-    }
-
-    // Copy checksums file if available.
-    if (checksumsFilePath) {
-      parts = path.parse(checksumsFilePath)
-      filename = destinationFilename ?? parts.name
-      fs.copyFileSync(checksumsFilePath, resolver.resolve(destinationDirectoryPath, options.filterFilename(filename) + parts.ext))
-
-      // Optionally move checksums file instead of copying.
-      if (options.moveFiles) {
-        fs.unlinkSync(checksumsFilePath)
-      }
-    }
-
-    if (wasCached) {
-      logger.success(`Fully cached PDF found in ${previousBuildDirectory}.`)
-    }
-    else {
-      logger.success(previousBuildDirectory ? `File was not cached in ${previousBuildDirectory} but has been generated with success.` : 'Done.')
-    }
-    return true
+  if (!builtFilePath) {
+    throw new Error(`Could not compile ${destinationFilename}.pdf`)
   }
-  logger.fatal('Error.')
-  return false
+
+  fs.mkdirSync(destinationDirectoryPath, { recursive: true })
+  const destination = resolver.resolve(destinationDirectoryPath, destinationFilename)
+  const grayscale = variant && filePath.endsWith('-cours.tex')
+    && needsGrayscale(variant.filename, variant.fileContent)
+  if (grayscale && !wasCached && options.grayscale) {
+    convertToGrayscale(builtFilePath, `${destination}.pdf`)
+  }
+  else {
+    fs.copyFileSync(builtFilePath, `${destination}.pdf`)
+  }
+
+  if (checksumsFilePath) {
+    fs.copyFileSync(checksumsFilePath, destination + path.extname(checksumsFilePath))
+  }
+  if (options.moveFiles) {
+    fs.unlinkSync(builtFilePath)
+    if (checksumsFilePath) {
+      fs.unlinkSync(checksumsFilePath)
+    }
+  }
+
+  logger.success(wasCached ? `Reused ${destinationFilename}.pdf.` : `Generated ${destinationFilename}.pdf.`)
 }

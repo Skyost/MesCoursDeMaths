@@ -12,10 +12,11 @@
     "clean": "nuxi cleanup"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
     "@iconify/vue": "^5.0.6",
     "bootstrap": "^5.3.9",
     "bootstrap-vue-next": "^1.5.0",
-    "html2canvas": "^1.4.1",
     "katex": "catalog:",
     "recaptcha-v3": "^1.11.3"
   },
@@ -24,7 +25,6 @@
     "@iconify-json/bi": "^1.2.7",
     "@nabla/vite-plugin-eslint": "^3.0.1",
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/kit": "^4.7.1",
     "@nuxtjs/robots": "7.3.0",
