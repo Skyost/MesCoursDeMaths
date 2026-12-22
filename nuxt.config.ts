@@ -73,6 +73,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-07-01',
 
   nitro: {
+    // TikZ's temporary files can be present in older exports. The production
+    // build still needs checksums to reuse unchanged documents on the next run.
+    ignore: [
+      '**/*.{tex,aux,log,fls,fdb_latexmk,synctex.gz}',
+      ...preview ? ['**/*.checksums'] : []
+    ],
     prerender: {
       routes: ['/']
     }
