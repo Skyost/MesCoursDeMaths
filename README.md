@@ -117,7 +117,18 @@ MATHS_PREVIEW=true pnpm generate
 
 Le mode de prévisualisation désactive l’indexation et la génération du fichier `CNAME` de production. Vérifier le résultat dans `.output/public`, notamment la recherche, une correction ouverte depuis son ancre, les quatre PDF et l’affichage sur mobile.
 
-La publication de la préversion est manuelle. Les PR ne déclenchent pas de publication. Les modifications intégrées à la branche principale et les mises à jour des cours conservent le circuit de publication habituel.
+### Déploiement de la préversion
+
+Chaque push sur `refonte-v2` dans `MesCoursDeMaths` ou `Cours-HD` lance le [workflow de préversion](.github/workflows/preview.yml).
+Il utilise les deux branches de refonte. Le secret Actions `PERSONAL_ACCESS_TOKEN` de chaque dépôt sert uniquement à accéder à l’autre dépôt, en lecture pour les cours et en écriture pour la publication du site.
+
+Quand les sources LaTeX, le générateur et les dépendances sont inchangés, le workflow réutilise les cours de la dernière préversion.
+Sinon, il les compile dans `skyost/latex-docker` avec la conversion en niveaux de gris des variantes d’impression concernées.
+Le cache Actions accélère les compilations suivantes. Un échec de génération ou des contrôles interrompt la publication.
+
+La branche `v2-pages` est réservée au résultat généré. Cloudflare Pages sert son dossier `public/` sur [v2.mes-cours-de-maths.fr](https://v2.mes-cours-de-maths.fr/).
+Le fichier `courses.key` identifie les entrées de l’export réutilisable. Les révisions publiées sont disponibles dans [la préversion](https://v2.mes-cours-de-maths.fr/_api/latest-commit.json).
+La production conserve son workflow et sa branche `gh-pages`.
 
 ## Licence
 
