@@ -61,47 +61,21 @@ jobs:
 
       - name: Identifier les ressources à générer
         id: courses
-        run: |
-          key=$( (git ls-tree HEAD -- generator app/site/pdf.ts pnpm-lock.yaml; git -C .courses rev-parse HEAD:latex) | git hash-object --stdin)
-          echo "key=$key" >> "$GITHUB_OUTPUT"
-          if ! grep -Fxq "$key" .pages/courses.key; then
-            echo "generate=true" >> "$GITHUB_OUTPUT"
-          fi
+        run: node .github/courses.mjs --plan
 
       - name: Réutiliser les PDF et les figures inchangés
         if: steps.courses.outputs.generate == 'true'
         uses: actions/cache@v6
         with:
           path: |
-            node_modules/.courses/site/pdf
-            node_modules/.courses/site/images
+            node_modules/.courses/grades/*/selection/pdf
+            node_modules/.courses/grades/*/selection/images
           key: preview-v2-${{ steps.courses.outputs.key }}
           restore-keys: preview-v2-
 
-      - name: Compiler les cours
-        if: steps.courses.outputs.generate == 'true'
+      - name: Préparer les cours, générer et vérifier la préversion
         run: |
-          mkdir -p node_modules/.courses
-          docker run --rm --user "$(id -u):$(id -g)" --workdir /site \
-            -v "$PWD:/site:ro" -v "$PWD/node_modules/.courses:/site/node_modules/.courses" \
-            -v "$(command -v node):/usr/local/bin/node:ro" \
-            -e HOME=/tmp -e MATHS_GRAYSCALE=true -e MATHS_SOURCE=/site/.courses/latex \
-            skyost/latex-docker node generator/cli.ts
-
-      - name: Réutiliser les cours de la préversion
-        if: steps.courses.outputs.generate != 'true'
-        run: |
-          mkdir -p "$MATHS_SNAPSHOT"/{_api,images}
-          cp -r .pages/public/_api/latex "$MATHS_SNAPSHOT/_api/"
-          cp -r .pages/public/pdf "$MATHS_SNAPSHOT/"
-          for grade in .pages/public/_api/latex/*/; do
-            cp -r ".pages/public/images/$(basename "$grade")" "$MATHS_SNAPSHOT/images/"
-          done
-
-      - name: Générer et vérifier la préversion
-        run: |
-          sha=$(git -C .courses rev-parse HEAD)
-          jq -n --arg sha "$sha" '{dataRepository: {long: $sha, short: $sha[:7]}}' > "$MATHS_SNAPSHOT/_api/latest-commit.json"
+          node .github/courses.mjs
           pnpm generate
           node .github/preview.mjs
 
@@ -109,24 +83,30 @@ jobs:
         id: publish
         env:
           GH_TOKEN: ${{ github.repository == 'Skyost/Cours-HD' && secrets.PERSONAL_ACCESS_TOKEN || github.token }}
-          COURSE_KEY: ${{ steps.courses.outputs.key }}
+          COURSES_TOKEN: ${{ github.repository == 'Skyost/Cours-HD' && github.token || secrets.PERSONAL_ACCESS_TOKEN }}
         run: |
+          # Les deux dépôts ont des files d’attente indépendantes.
+          gh auth setup-git
+          base=$(git -C .pages ls-remote --exit-code origin refs/heads/v2-pages | cut -f1)
+          site=$(gh api repos/Skyost/MesCoursDeMaths/git/ref/heads/refonte-v2 --jq .object.sha)
+          courses=$(GH_TOKEN="$COURSES_TOKEN" gh api repos/Skyost/Cours-HD/git/ref/heads/refonte-v2 --jq .object.sha)
+          if [[ "$site" != "$(git rev-parse HEAD)" || "$courses" != "$(git -C .courses rev-parse HEAD)" ]]; then
+            echo "Une nouvelle révision est déjà en cours de préparation."
+            exit 0
+          fi
           echo "revision=$(jq -c . .output/public/_api/latest-commit.json)" >> "$GITHUB_OUTPUT"
-          site=$(git rev-parse --short HEAD)
-          courses=$(git -C .courses rev-parse --short HEAD)
           rm -rf .pages/public
           mv .output/public .pages/
           cd .pages
-          echo "$COURSE_KEY" > courses.key
           git add -f -A public courses.key
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          commit=$(git commit-tree "$(git write-tree)" -m "Préversion du site $site et des cours $courses.")
-          gh auth setup-git
-          git push --force-with-lease="refs/heads/v2-pages:$(git rev-parse HEAD)" origin "$commit:refs/heads/v2-pages"
+          commit=$(git commit-tree "$(git write-tree)" -m "Préversion du site ${site:0:7} et des cours ${courses:0:7}.")
+          git push --force-with-lease="refs/heads/v2-pages:$base" origin "$commit:refs/heads/v2-pages"
 
   deploy:
     needs: preview
+    if: needs.preview.outputs.revision != ''
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -144,7 +124,7 @@ jobs:
         env:
           REVISION: ${{ needs.preview.outputs.revision }}
         run: |
-          url=https://mes-cours-de-maths-v2-auto.pages.dev/_api/latest-commit.json
+          url=https://v2.mes-cours-de-maths.fr/_api/latest-commit.json
           for i in {1..30}; do
             if curl -fsS "$url?run=$GITHUB_RUN_ID&attempt=$i" | jq -e --argjson expected "$REVISION" '. == $expected'; then
               exit 0

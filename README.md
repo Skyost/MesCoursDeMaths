@@ -123,11 +123,11 @@ Chaque push sur `refonte-v2` dans `MesCoursDeMaths` ou `Cours-HD` lance le [work
 Il utilise les deux branches de refonte. Le secret Actions `PERSONAL_ACCESS_TOKEN` de chaque dépôt sert uniquement à accéder à l’autre dépôt, en lecture pour les cours et en écriture pour la publication du site.
 
 Quand les sources LaTeX, le générateur et les dépendances sont inchangés, le workflow réutilise les cours de la dernière préversion.
-Sinon, il les compile dans `skyost/latex-docker` avec la conversion en niveaux de gris des variantes d’impression concernées.
+Sinon, il compile les niveaux concernés dans `skyost/latex-docker`, jusqu’à trois en parallèle. Les variantes d’impression concernées sont converties en niveaux de gris.
 Le cache Actions accélère les compilations suivantes. Un échec de génération ou des contrôles interrompt la publication.
 
 La branche `v2-pages` est réservée au résultat généré. Cloudflare Pages sert son dossier `public/` sur [v2.mes-cours-de-maths.fr](https://v2.mes-cours-de-maths.fr/).
-Le fichier `courses.key` identifie les entrées de l’export réutilisable. Les révisions publiées sont disponibles dans [la préversion](https://v2.mes-cours-de-maths.fr/_api/latest-commit.json).
+Le fichier `courses.key` contient les empreintes des sources pour l’ensemble des cours et pour chaque niveau. Les révisions publiées sont disponibles dans [la préversion](https://v2.mes-cours-de-maths.fr/_api/latest-commit.json).
 Le [Worker de déploiement](.github/cloudflare/README.md) vérifie l’identité du workflow avant de déclencher la publication.
 La production conserve son workflow et sa branche `gh-pages`.
 
