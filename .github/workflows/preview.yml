@@ -8,15 +8,16 @@ on:
       PERSONAL_ACCESS_TOKEN:
         required: true
 
-permissions:
-  contents: write
-
 concurrency:
   group: preview-v2
   cancel-in-progress: true
 
 jobs:
   preview:
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
     if: github.ref == 'refs/heads/refonte-v2' && (github.repository == 'Skyost/MesCoursDeMaths' || github.repository == 'Skyost/Cours-HD')
     runs-on: ubuntu-latest
     env:
@@ -104,11 +105,13 @@ jobs:
           pnpm generate
           node .github/preview.mjs
 
-      - name: Publier sur Cloudflare Pages
+      - name: Mettre à jour la branche v2-pages
+        id: publish
         env:
           GH_TOKEN: ${{ github.repository == 'Skyost/Cours-HD' && secrets.PERSONAL_ACCESS_TOKEN || github.token }}
           COURSE_KEY: ${{ steps.courses.outputs.key }}
         run: |
+          echo "revision=$(jq -c . .output/public/_api/latest-commit.json)" >> "$GITHUB_OUTPUT"
           site=$(git rev-parse --short HEAD)
           courses=$(git -C .courses rev-parse --short HEAD)
           rm -rf .pages/public
@@ -121,3 +124,32 @@ jobs:
           commit=$(git commit-tree "$(git write-tree)" -m "Préversion du site $site et des cours $courses.")
           gh auth setup-git
           git push --force-with-lease="refs/heads/v2-pages:$(git rev-parse HEAD)" origin "$commit:refs/heads/v2-pages"
+
+  deploy:
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Déclencher le déploiement Cloudflare Pages
+        env:
+          URL: https://mes-cours-de-maths-v2-deploy.skyost.workers.dev
+        run: |
+          token=$(curl -fsS -G "$ACTIONS_ID_TOKEN_REQUEST_URL" --data-urlencode "audience=$URL" \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" | jq -er .value)
+          echo "::add-mask::$token"
+          curl -fsS -X POST -H "Authorization: Bearer $token" "$URL"
+
+      - name: Vérifier les deux révisions en ligne
+        env:
+          REVISION: ${{ needs.preview.outputs.revision }}
+        run: |
+          url=https://mes-cours-de-maths-v2-auto.pages.dev/_api/latest-commit.json
+          for i in {1..30}; do
+            if curl -fsS "$url?run=$GITHUB_RUN_ID&attempt=$i" | jq -e --argjson expected "$REVISION" '. == $expected'; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "La préversion attendue n’est pas en ligne." >&2
+          exit 1

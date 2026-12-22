@@ -128,6 +128,7 @@ Le cache Actions accélère les compilations suivantes. Un échec de génératio
 
 La branche `v2-pages` est réservée au résultat généré. Cloudflare Pages sert son dossier `public/` sur [v2.mes-cours-de-maths.fr](https://v2.mes-cours-de-maths.fr/).
 Le fichier `courses.key` identifie les entrées de l’export réutilisable. Les révisions publiées sont disponibles dans [la préversion](https://v2.mes-cours-de-maths.fr/_api/latest-commit.json).
+Le [Worker de déploiement](.github/cloudflare/README.md) vérifie l’identité du workflow avant de déclencher la publication.
 La production conserve son workflow et sa branche `gh-pages`.
 
 ## Licence
