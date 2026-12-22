@@ -6,6 +6,7 @@
   "packageManager": "pnpm@11.15.0",
   "scripts": {
     "dev": "nuxi dev",
+    "courses:generate": "node --env-file-if-exists=.env generator/cli.ts",
     "build": "nuxi build",
     "start": "nuxi start",
     "generate": "nuxi generate",
@@ -33,7 +34,6 @@
     "@types/bootstrap": "^5.2.11",
     "@types/node": "^26.6.12",
     "@typescript-eslint/parser": "^8.76.0",
-    "defu": "^6.1.7",
     "eslint": "^10.17.0",
     "modern-tar": "^0.8.7",
     "node-html-parser": "^9.0.22",

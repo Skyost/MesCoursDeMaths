@@ -1,4 +1,4 @@
-import type { Lesson } from '~/types/lesson'
+import type { Lesson } from './lesson'
 
 /**
  * Represents the grade of a math lesson.

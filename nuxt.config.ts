@@ -3,23 +3,13 @@ import StylelintPlugin from 'vite-plugin-stylelint'
 import eslintPlugin from '@nabla/vite-plugin-eslint'
 import siteMeta from './app/site/meta'
 
-// A local export of gh-pages allows frontend work without a TeX installation.
-const snapshot = process.env.MATHS_SNAPSHOT
 const preview = process.env.MATHS_PREVIEW === 'true'
-const generators = [
-  '~/../modules/default-options-registerer',
-  '~/../modules/content-downloader',
-  '~/../modules/latex-bundles-generator',
-  '~/../modules/latex-pdf-generator',
-  '~/../modules/latex-to-content'
-]
 
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     ...preview ? [] : ['nuxt-cname-generator', '@nuxtjs/sitemap'],
-    '~/../modules/commit-sha-file-generator',
-    ...snapshot ? ['~/../modules/latex-to-content/snapshot'] : generators,
+    '~/../modules/courses',
     '@bootstrap-vue-next/nuxt',
     'nuxt-link-checker',
     '@nuxtjs/robots',
@@ -56,7 +46,7 @@ export default defineNuxtConfig({
     trailingSlash: true
   },
 
-  // Register local modules explicitly, in dependency order.
+  // Register local modules explicitly.
   dir: { modules: 'app/modules' },
 
   build: {

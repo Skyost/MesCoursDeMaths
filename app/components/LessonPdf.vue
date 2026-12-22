@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { getPdfVariant } from '~/site/pdf'
+
 defineProps<{ pdf: string }>()
 
 const open = ref(false)
 const variants = [
-  { title: 'Cours complet', suffix: '' },
-  { title: 'À compléter en classe', suffix: '-eleve' }
+  { title: 'Cours complet', student: false },
+  { title: 'À compléter en classe', student: true }
 ]
 </script>
 
@@ -25,7 +27,7 @@ const variants = [
     >
       <section
         v-for="variant in variants"
-        :key="variant.suffix"
+        :key="variant.title"
         class="mb-4"
       >
         <h3 class="fs-5">
@@ -34,13 +36,13 @@ const variants = [
         <div class="d-flex flex-wrap gap-3">
           <a
             class="action"
-            :href="pdf.replace(/\.pdf$/, `${variant.suffix}.pdf`)"
+            :href="getPdfVariant(pdf, variant.student, false)"
           >
             <icon name="bi:palette" /> Couleur
           </a>
           <a
             class="action print"
-            :href="pdf.replace(/\.pdf$/, `${variant.suffix}-impression.pdf`)"
+            :href="getPdfVariant(pdf, variant.student, true)"
           >
             <icon name="bi:printer" /> Noir et blanc
           </a>

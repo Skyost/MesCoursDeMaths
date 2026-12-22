@@ -7,7 +7,7 @@ import { test } from 'node:test'
 import { gzipSync } from 'node:zlib'
 import { Octokit } from '@octokit/core'
 import { packTar } from 'modern-tar/fs'
-import { downloadDirectories } from '../modules/content-downloader/archive.ts'
+import { downloadDirectories } from '../generator/sources/archive.ts'
 
 const repository = { owner: 'school', repo: 'courses', ref: 'main' }
 const archive = gzipSync(await buffer(packTar([
@@ -50,4 +50,32 @@ test('a truncated archive or missing directory leaves no partial cache', async (
   assert.deepEqual(await readdir(root), [])
   await assert.rejects(downloadDirectories(client(archive), repository, ['latex', 'missing'], data))
   assert.deepEqual(await readdir(root), [])
+})
+
+test('the selected commit identifies both the source cache and the GitHub archive', async (t) => {
+  const { downloadSources } = await import('../generator/sources/github.ts')
+  const root = await mkdtemp(join(tmpdir(), 'courses-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const downloads = []
+  let sha = 'a'.repeat(40)
+  const github = new Octokit({
+    request: {
+      fetch: async (url) => {
+        if (url.endsWith('/commits/main')) {
+          return Response.json({ sha })
+        }
+        assert.ok(url.endsWith('/tarball/' + sha))
+        downloads.push(sha)
+        return new Response(archive)
+      }
+    }
+  })
+  const first = await downloadSources(root, github)
+  assert.equal(first.revision.long, sha)
+  assert.equal(first.revision.short, 'aaaaaaa')
+  assert.deepEqual(await downloadSources(root, github), first)
+  sha = 'b'.repeat(40)
+  const next = await downloadSources(root, github)
+  assert.notEqual(next.source, first.source)
+  assert.deepEqual(downloads, [first.revision.long, next.revision.long])
 })

@@ -18,38 +18,66 @@ Pour son développement, ce site web a recours principalement à :
 
 Il est hébergé sur [Github Pages](http://pages.github.com).
 
-## Comment ça marche ?
+## Générer les cours
 
-Afin d'afficher une liste des cours, ce site va télécharger le contenu
-d'un dépôt distant qui, lui, contient les données qui suivent cette structure :
+Le générateur peut fonctionner seul, avec Node.js 22.18 ou ultérieur et la version de pnpm indiquée dans `package.json`.
+La compilation utilise LuaLaTeX, `latexmk`, Pandoc et les outils de conversion d’images de l’environnement du workflow.
 
-```
-.
-└── données/
-    └── latex/
-        ├── niveau-1/
-        │   ├── images/
-        │   ├── grade.json
-        │   ├── activite.tex
-        │   ├── premier-cours.tex
-        │   └── deuxieme-cours.tex
-        ├── niveau-2/
-        │   ├── images/
-        │   ├── grade.json
-        │   ├── activite.tex
-        │   ├── premier-cours.tex
-        │   └── deuxieme-cours.tex
-        └── ...
+### À partir d’une copie locale
+
+```sh
+pnpm install --frozen-lockfile
+export MATHS_SOURCE="/chemin/vers/Cours/latex"
+pnpm courses:generate --grade quatrieme --lesson pythagore
+MATHS_SNAPSHOT="$PWD/node_modules/.courses/selection" pnpm dev
 ```
 
-Les fichiers `grade.json` permettent d'indiquer que le répertoire courant est
-bien celui d'un niveau (`sixieme`, `seconde`, ...) et d'y apporter quelques éléments
-de contexte.
+Le chemin doit désigner le dossier qui contient `common/` et les répertoires des niveaux.
+On peut également le passer à une seule commande avec `--source /chemin/vers/Cours/latex`.
+La compilation s’effectue dans une copie temporaire. Les PDF et les sources du dossier de départ restent intacts.
 
-Tous les fichiers qui finissent par `-cours.tex` sont ceux qui sont transformés
-et affichés (par exemple, [ici](https://mes-cours-de-maths.fr/cours/cinquieme/nombres-relatifs/)).
+| Commande | Contenu | Dossier sous `node_modules/.courses/` |
+| --- | --- | --- |
+| `pnpm courses:generate` | Tous les niveaux, les figures, les PDF et les index JSON | `site/` |
+| `pnpm courses:generate --grade quatrieme` | Un niveau et ses ressources | `selection/` |
+| `pnpm courses:generate --lesson pythagore` | Les chapitres portant cet identifiant et leurs ressources associées | `selection/` |
+| `pnpm courses:generate --grade quatrieme --lesson pythagore --pdf-only` | Les PDF du chapitre, des activités, du recueil et des autres ressources associées | `pdf-only/pdf/` |
 
-Enfin, tous les fichiers `.tex` sont compilés afin d'être mis à disposition en téléchargement.
+Les filtres se combinent. Avec `--lesson`, les ressources générales du niveau sont omises de l’index.
+L’option `--pdf-only` fonctionne aussi sans filtre et dispense de Pandoc. Un export PDF seul ne peut pas servir de `MATHS_SNAPSHOT`.
+Chaque commande remplace le contenu de son dossier de sortie après une génération réussie.
+Les fichiers `.checksums` permettent de réutiliser les PDF et figures inchangés.
+
+### À partir de GitHub
+
+Sans `MATHS_SOURCE` ni `--source`, le générateur lit la branche `main` du dépôt des cours avec `GITHUB_PERSONAL_ACCESS_TOKEN`.
+Il télécharge l’archive de la révision exacte indiquée dans les métadonnées et la conserve sous `node_modules/.courses/sources/`.
+Lors de la première génération, les fichiers de `gh-pages` peuvent servir de cache.
+
+`pnpm generate` conserve la génération complète du site. `pnpm dev`, `pnpm build` et `pnpm generate` utilisent, par ordre de priorité, un export existant (`MATHS_SNAPSHOT`), les sources locales (`MATHS_SOURCE`) ou GitHub.
+`pnpm exec nuxt prepare` peut préparer les types sans accès aux cours.
+Avec Ghostscript installé, `MATHS_GRAYSCALE=true` convertit les figures importées et les émojis des PDF de cours destinés à l’impression.
+
+### Conventions des sources
+
+```text
+latex/
+├── common/
+│   └── includes/
+└── quatrieme/
+    ├── grade.json
+    ├── names.json
+    ├── images/
+    ├── pythagore-cours.tex
+    ├── pythagore-activite-1.tex
+    ├── pythagore-fiche-1.tex
+    └── rituel-1.tex
+```
+
+* `grade.json` décrit le niveau. Son `id` correspond au nom du répertoire. `otherResources` contient les ressources générales, chacune avec `name`, `description` et `url`.
+* Un fichier `-cours.tex` définit un chapitre. Il contient `\doc` et `\chapterNumber{…}`. Le titre explicite de `\doc[Titre]` ou `\doc{Titre}` est prioritaire. Sinon, `names.json` fournit le titre par nom de fichier sans extension, puis par le préfixe le plus long terminé par `*`.
+* Les suffixes `-activite-…`, `-fiche-…`, `-evaluation`, `-interrogation`, `-dm` et `-tp` associent un document au chapitre de même identifiant. Le recueil `-activites.pdf` regroupe ses activités. Les commentaires `%-- bundle-preamble-skip --%` et `%-- bundle-content-skip --%` dans le préambule excluent la partie correspondante du recueil.
+* Les cours ont quatre variantes PDF, avec les suffixes `-eleve` et `-impression` combinables. Les documents autonomes, comme les rituels, sont également compilés.
 
 ## Travailler sur le site sans compiler les cours
 
@@ -64,14 +92,15 @@ export MATHS_SNAPSHOT="$PWD/../maths-public"
 pnpm dev
 ```
 
-Utiliser un dossier vide pour chaque nouvel export. Le module `latex-to-content` y lit les index et les chapitres. Seuls les répertoires `_api/latex`, `images` et `pdf` sont servis. Pour essayer une autre version d’un PDF, remplacer le fichier correspondant dans cet export avant de lancer la génération.
-
-Pour travailler depuis les sources, retirer `MATHS_SNAPSHOT` de l’environnement. La génération complète nécessite un accès au dépôt des cours via `GITHUB_PERSONAL_ACCESS_TOKEN`, ainsi que l’environnement LaTeX et Pandoc du workflow. Avec Ghostscript installé, `MATHS_GRAYSCALE=true` convertit les figures importées et les émojis des nouveaux PDF de cours destinés à l’impression.
+Utiliser un dossier vide pour chaque nouvel export. Le module `courses` y lit les index et les chapitres. Seuls les répertoires `_api/latex`, `images` et `pdf` sont servis. Pour essayer une autre version d’un PDF, remplacer le fichier correspondant dans cet export avant de lancer la génération.
 
 ## Repères dans le code
 
+* `generator/index.ts` orchestre la génération. `generator/sources/` prépare la copie de travail et `generator/catalogue/` lit les documents, associe les ressources et écrit les index.
+* `generator/pdf/` construit les recueils et les variantes. `generator/html/` transforme les chapitres avec Pandoc et KaTeX. Les modèles LaTeX sont sous `generator/templates/`.
+* `modules/courses/` raccorde l’export à Nuxt et enregistre les routes de l’API et du prérendu.
 * `app/composables/useCatalogue.ts` charge les index des classes sans télécharger les chapitres. La recherche est définie dans `app/site/search.ts`.
-* `modules/latex-to-content/lesson.ts` prépare le sommaire, les titres et les corrections lors du rendu du chapitre. Les liens `#correction-1`, `#correction-2`, etc. sont aussi utilisés par les PDF.
+* `modules/courses/lesson.ts` prépare le sommaire, les titres et les corrections lors du rendu du chapitre. Les liens `#correction-1`, `#correction-2`, etc. sont aussi utilisés par les PDF.
 * `MathDocument.vue` gère le zoom et l’impression d’un exercice. Les composants `LessonPdf.vue` et `LessonResources.vue` présentent les documents associés.
 
 ## Vérifier et prévisualiser une modification
@@ -81,7 +110,7 @@ Avec l’export ci-dessus et Node.js 22.18 ou ultérieur, exécuter les vérific
 ```sh
 pnpm exec nuxt prepare
 node --test test/*.test.mjs
-pnpm exec eslint app modules nuxt.config.ts test
+pnpm exec eslint app generator modules nuxt.config.ts test
 pnpm exec stylelint 'app/**/*.{scss,vue}'
 MATHS_PREVIEW=true pnpm generate
 ```

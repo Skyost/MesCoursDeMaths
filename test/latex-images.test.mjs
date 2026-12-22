@@ -3,9 +3,9 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { createChecksumsCalculator } from '../modules/common/latex-checksums.ts'
-import { getIncludeGraphicsDirectories } from '../modules/latex-pdf-generator/options.ts'
-import { createLessonImages } from '../modules/latex-to-content/images.ts'
+import { createChecksumsCalculator } from '../generator/checksums.ts'
+import { getIncludeGraphicsDirectories } from '../generator/pdf/variants.ts'
+import { createLessonImages } from '../generator/html/images.ts'
 
 async function lesson(t) {
   const root = await mkdtemp(join(tmpdir(), 'lesson-'))

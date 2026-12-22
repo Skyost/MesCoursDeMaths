@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { parse } from 'node-html-parser'
 import { findLessons } from '../app/site/search.ts'
-import { prepareLesson } from '../modules/latex-to-content/lesson.ts'
+import { prepareLesson } from '../modules/courses/lesson.ts'
 
 test('search combines class and topic, ignoring punctuation and accents', () => {
   const grade = {
@@ -49,7 +49,7 @@ test('zoom preserves figure attributes and leaves links interactive', () => {
 })
 
 test('grayscale conversion only applies to print variants with embedded colors', async () => {
-  const { needsGrayscale } = await import('../modules/latex-pdf-generator/print.ts')
+  const { needsGrayscale } = await import('../generator/pdf/print.ts')
   const graphic = String.raw`\includegraphics[height=4cm]{figure}`
   assert.equal(needsGrayscale('cours', graphic), false)
   assert.equal(needsGrayscale('cours-eleve-impression', graphic), true)
