@@ -1,5 +1,5 @@
 import { NodeType, type HTMLElement } from 'node-html-parser'
-import { KatexRenderer, type RenderObject } from 'that-latex-lib'
+import { KatexRenderer, type RenderObject } from 'that-latex-lib/katex'
 
 // Pandoc wraps these commands in \ensuremath when they occur inside a formula.
 const fullWidthCommands = ['\\expandeddotline{}', '\\sizeddotline{}']

@@ -77,6 +77,8 @@ export default defineNuxtConfig({
     // build still needs checksums to reuse unchanged documents on the next run.
     ignore: [
       '**/*.{tex,aux,log,fls,fdb_latexmk,synctex.gz}',
+      '**/.that-latex-lib',
+      '**/latex-tmp-*/**',
       ...preview ? ['**/*.checksums'] : []
     ],
     prerender: {

@@ -3,10 +3,9 @@
 import fs from 'fs'
 import path from 'path'
 import { createResolver, defineNuxtModule, addPrerenderRoutes, useLogger, type Resolver } from '@nuxt/kit'
-import {
-  LatexChecksumsCalculator, LatexImageExtractorInDirectory,
-  LatexIncludeCommand, PandocCommand, PandocTransformer, SvgGenerator
-} from 'that-latex-lib'
+import { PandocCommand } from 'that-latex-lib/commands'
+import { PandocTransformer } from 'that-latex-lib/pandoc'
+import { createLessonImages } from './images'
 import { NodeType, type HTMLElement } from 'node-html-parser'
 import debug from '../../app/site/debug'
 import { getGradeRoute, getLessonRoute } from '../../app/site/lessons'
@@ -46,13 +45,8 @@ export default defineNuxtModule<ModuleOptions>({
 
     // Process additional assets such as images.
     // These optional modules are absent when developing from a published export.
-    const {
-      contentDownloader = contentDownloaderDefaults,
-      latexPdfGenerator = latexPdfGeneratorDefaults
-    }: typeof nuxt.options & {
-      contentDownloader?: ContentDownloaderModuleOptions
-      latexPdfGenerator?: LatexPdfGeneratorModuleOptions
-    } = nuxt.options
+    const contentDownloader = nuxt.options.contentDownloader || contentDownloaderDefaults
+    const latexPdfGenerator = nuxt.options.latexPdfGenerator || latexPdfGeneratorDefaults
     const dataDirectoryPath = resolver.resolve(rootDirectoryPath, contentDownloader.downloadDestinations.data)
     const moduleDirectoryPath = resolver.resolve(rootDirectoryPath, 'node_modules', `.${name}`)
     const assetsDestinationPath = resolver.resolve(moduleDirectoryPath, options.assetsDestinationDirectoryName)
@@ -120,13 +114,9 @@ const processAssets = (
       // Ensure destination directory exists.
       fs.mkdirSync(path.dirname(destinationPath), { recursive: true })
 
-      if (!fs.existsSync(destinationPath)) {
-        // Copy the asset file.
-        fs.copyFileSync(filePath, destinationPath)
-
-        // Log the successful copying of an asset file.
-        logger.success(`${filePath} -> ${destinationPath}`)
-      }
+      // Refresh copies before hashing and compiling the chapter's pictures.
+      fs.copyFileSync(filePath, destinationPath)
+      logger.success(`${filePath} -> ${destinationPath}`)
     }
   }
 }
@@ -314,34 +304,21 @@ const transformLatexFile = async (
   }
   const pandocLatexContent = setLatexDocMacroTitle(latexContent, docMacro, documentTitle)
 
-  // Parse the Pandoc HTML output.
+  const images = createLessonImages({
+    outputRoot: moduleDataDirectoryPath,
+    previousBuild: resolver.resolve(rootDirectoryPath, contentDownloaderOptions.downloadDestinations.previousBuild),
+    destination: options.getLatexFileAssetsDestinationDirectoryPath(assetsRootDirectoryPath, filePath),
+    graphics: latexPdfGeneratorOptions.getIncludeGraphicsDirectories(filePath),
+    templates: options.picturesTemplate,
+    latexDirectoryPath,
+    debug
+  })
   const pandocTransformer = new PandocTransformer({
-    imageSrcResolver: PandocTransformer.resolveFromAssetsRoot(
-      assetsRootDirectoryPath,
-      {
-        getImageCacheDirectoryPath: resolvedImageTexFilePath => path.resolve(
-          rootDirectoryPath,
-          contentDownloaderOptions.downloadDestinations.previousBuild,
-          path.dirname(
-            path.relative(
-              moduleDataDirectoryPath,
-              resolvedImageTexFilePath
-            )
-          )
-        )
-      }
-    ),
-    imageExtractors: Object.keys(options.picturesTemplate).map(
-      blockType => new TikzPictureImageExtractor(
-        blockType,
-        options.picturesTemplate[blockType]!,
-        options.getLatexFileAssetsDestinationDirectoryPath(assetsRootDirectoryPath, filePath),
-        latexPdfGeneratorOptions.getIncludeGraphicsDirectories,
-        latexDirectoryPath,
-        moduleDataDirectoryPath,
-        resolver.resolve(rootDirectoryPath, contentDownloaderOptions.downloadDestinations.previousBuild)
-      )
-    ),
+    imageSrcResolver: PandocTransformer.resolveFromAssetsRoot(assetsRootDirectoryPath, {
+      subdirectories: [images.directory, path.dirname(images.directory)],
+      getImageCacheDirectoryPath: images.cacheDirectory
+    }),
+    imageExtractors: images.extractors,
     mathRenderer: new KatexRendererWithMacros(),
     pandoc: new PandocCommand({
       header: pandocHeader,
@@ -589,90 +566,3 @@ const getHeader = (
  * @returns Normalized string.
  */
 const normalizeString = (string: string): string => string.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
-
-/**
- * Extracts Tikz pictures from a file.
- */
-class TikzPictureImageExtractor extends LatexImageExtractorInDirectory {
-  /**
-   * The module data directory path.
-   */
-  moduleDataDirectoryPath: string
-  /**
-   * The previous build directory path.
-   */
-  previousBuildDirectoryPath: string
-
-  /**
-   * Creates a new `TikzPictureImageExtractor` instance.
-   *
-   * @param blockType The image block type.
-   * @param template The current template.
-   * @param destinationDirectoryPath The destination directory path.
-   * @param getIncludeGraphicsDirectories Function to get directories for `includegraphics` in LaTeX files.
-   * @param latexDirectoryPath The Latex directory path.
-   * @param moduleDataDirectoryPath The module data directory path.
-   * @param previousBuildDirectoryPath The previous build directory path.
-   */
-  constructor(
-    blockType: string,
-    template: string,
-    destinationDirectoryPath: string,
-    getIncludeGraphicsDirectories: (latexFilePath: string) => string[],
-    latexDirectoryPath: string,
-    moduleDataDirectoryPath: string,
-    previousBuildDirectoryPath: string
-  ) {
-    const preparedTemplate = template.replaceAll('{latexDirectoryPath}', latexDirectoryPath)
-    const includeGraphicsDirectories = getIncludeGraphicsDirectories(latexDirectoryPath)
-    super(
-      blockType,
-      destinationDirectoryPath,
-      (extractedImageTexFilePath: string, latexContent: string) => preparedTemplate
-        .replace(
-          '{graphicsPath}',
-          '\\graphicspath{' + includeGraphicsDirectories
-            .map(directory => `{${directory.replaceAll('\\', '\\\\')}}`)
-            .join('\n') + '}'
-        )
-        .replace('{extractedContent}', latexContent),
-      {
-        svgGenerator: new SvgGenerator({
-          generateIfExists: !debug,
-          checksumsCalculator: new LatexChecksumsCalculator({
-            latexIncludeCommands: [
-              LatexIncludeCommand.includeGraphics(includeGraphicsDirectories),
-              ...LatexIncludeCommand.defaultLatexIncludeCommands,
-              new LatexIncludeCommand(
-                'usepackage',
-                {
-                  extensions: ['.sty']
-                }
-              ),
-              new LatexIncludeCommand(
-                'RequirePackage',
-                {
-                  extensions: ['.sty']
-                }
-              )
-            ]
-          })
-        })
-      }
-    )
-    this.previousBuildDirectoryPath = previousBuildDirectoryPath
-    this.moduleDataDirectoryPath = moduleDataDirectoryPath
-  }
-
-  override getExtractedImageCacheDirectoryPath(extractedFrom: string, extractedImageTexFilePath: string): string | null {
-    return path.resolve(
-      this.previousBuildDirectoryPath,
-      path.dirname(
-        path.relative(
-          this.moduleDataDirectoryPath,
-          extractedImageTexFilePath
-        )
-      )
-    )
-  }
-}

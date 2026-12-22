@@ -3,7 +3,8 @@
 import fs from 'fs'
 import path from 'path'
 import { createResolver, defineNuxtModule, type Resolver, useLogger } from '@nuxt/kit'
-import { LatexChecksumsCalculator, LatexIncludeCommand, PdfGenerator } from 'that-latex-lib'
+import { PdfGenerator } from 'that-latex-lib/pdf'
+import { createChecksumsCalculator } from '../common/latex-checksums'
 import defaultOptions, { type ModuleOptions, type Variant } from './options'
 import { convertToGrayscale, needsGrayscale } from './print'
 import contentDownloaderDefaults from '../content-downloader/options'
@@ -151,35 +152,11 @@ const generateAndCopy = (
 
   // Generate PDF and checksums files.
   const pdfGenerator = new PdfGenerator({
-    generateIfExists: true,
-    checksumsCalculator: new LatexChecksumsCalculator({
-      latexIncludeCommands: [
-        LatexIncludeCommand.includeGraphics(options.getIncludeGraphicsDirectories(filePath)),
-        ...LatexIncludeCommand.defaultLatexIncludeCommands,
-        new LatexIncludeCommand(
-          'documentclass',
-          {
-            extensions: ['.cls']
-          }
-        ),
-        new LatexIncludeCommand(
-          'usepackage',
-          {
-            extensions: ['.sty']
-          }
-        ),
-        new LatexIncludeCommand(
-          'RequirePackage',
-          {
-            extensions: ['.sty']
-          }
-        )
-      ]
-    })
+    checksumsCalculator: createChecksumsCalculator(options.getIncludeGraphicsDirectories(filePath))
   })
   const { wasCached, builtFilePath, checksumsFilePath } = pdfGenerator.generate(
     filePath,
-    previousBuildDirectory == null ? undefined : previousBuildDirectory,
+    previousBuildDirectory,
     destinationFilename
   )
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { parse } from 'node-html-parser'
-import { PandocTransformer } from 'that-latex-lib'
+import { PandocTransformer } from 'that-latex-lib/pandoc'
 import { KatexRendererWithMacros } from '../modules/latex-to-content/katex-renderer.ts'
 
 const render = async (content) => {

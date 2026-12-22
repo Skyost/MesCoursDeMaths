@@ -1,7 +1,7 @@
 // noinspection ES6PreferShortImport
 
 import path from 'path'
-import debug from '../../app/site/debug'
+import debug from '../../app/site/debug.ts'
 
 /**
  * The directory path where generated PDF files from LaTeX sources will be stored.
@@ -83,10 +83,15 @@ const ignores: string[] = [
  *
  * @param latexFilePath The absolute path of the LaTeX file.
  */
-export const getIncludeGraphicsDirectories = (latexFilePath: string): string[] => [
-  path.resolve(path.dirname(latexFilePath), path.parse(latexFilePath).name),
-  path.dirname(latexFilePath)
-]
+export const getIncludeGraphicsDirectories = (latexFilePath: string): string[] => {
+  // Match the search order of graphicspath in common/common.sty.
+  const { dir, name } = path.parse(latexFilePath)
+  return [
+    path.resolve(dir, '../common/images'),
+    path.resolve(dir, 'images'),
+    path.resolve(dir, 'images', name)
+  ]
+}
 
 /**
  * Filters a given LaTeX filename by removing specific suffixes or altering the filename

@@ -8,7 +8,7 @@ catalog:
   katex: ^0.19.1
 overrides:
   # Render formulas with the same KaTeX version as the stylesheet.
-  'that-latex-lib@2.2.2>katex': 'catalog:'
+  'that-latex-lib@3>katex': 'catalog:'
   'readdir-glob@3>minimatch': ^11.0.13
   # Only @vercel/nft uses this package, for binary lookup. Its install CLI still needs the tar 7 API.
   '@mapbox/node-pre-gyp@2.0.3>tar': ^8.1.9
