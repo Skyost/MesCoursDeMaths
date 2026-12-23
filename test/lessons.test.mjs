@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { parse } from 'node-html-parser'
-import { findLessons } from '../app/site/search.ts'
+import { filterLessons, findLessons } from '../app/site/search.ts'
 import { prepareLesson } from '../modules/courses/lesson.ts'
 
 test('search combines class and topic, ignoring punctuation and accents', () => {
@@ -17,6 +17,27 @@ test('search combines class and topic, ignoring punctuation and accents', () => 
   assert.equal(findLessons([grade], '  4e THEOREME  ')[0].lesson, grade.lessons[0])
   assert.equal(findLessons([grade], 'd\'aires quatrieme')[0].lesson, grade.lessons[1])
   assert.deepEqual(findLessons([grade], '6e Pythagore'), [])
+})
+
+test('a grade filter uses the published chapter number, preserving gaps and order', () => {
+  const grade = {
+    name: 'Quatrième',
+    short: '4e',
+    lessons: [
+      { number: 1, pageTitle: 'Calcul d’aires' },
+      { number: 8, pageTitle: 'Théorème de Pythagore' },
+      { number: 13, pageTitle: 'Calcul littéral' }
+    ]
+  }
+  const [areas, pythagoras, algebra] = grade.lessons
+  assert.deepEqual(filterLessons(grade, '1'), [areas])
+  assert.deepEqual(filterLessons(grade, '  Chapitre 013 '), [algebra])
+  assert.deepEqual(filterLessons(grade, '2'), [])
+  assert.deepEqual(filterLessons(grade, 'PYTHAGORE theoreme'), [pythagoras])
+  assert.deepEqual(filterLessons(grade, 'calcul'), [areas, algebra])
+  assert.deepEqual(filterLessons(grade, '   '), grade.lessons)
+  assert.deepEqual(filterLessons(grade, '4'), [])
+  assert.equal(findLessons([grade], '4').length, 3)
 })
 
 test('lesson navigation, headings and correction anchors are available before hydration', () => {

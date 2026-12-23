@@ -40,8 +40,6 @@ $color-mode-type: data;
 @import 'bootstrap/scss/close';
 @import 'bootstrap/scss/spinners';
 @import 'bootstrap/scss/tables';
-@import 'bootstrap/scss/card';
-@import 'bootstrap/scss/list-group';
 @import 'bootstrap/scss/forms';
 
 // 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
@@ -55,6 +53,10 @@ html {
 body {
   min-height: 100%;
   font-size: 1.1rem;
+
+  &:has(dialog:modal) {
+    overflow: hidden;
+  }
 }
 
 hr {
@@ -176,7 +178,7 @@ a {
   box-shadow: 2px 2px;
 }
 
-:is(.action, a.tag, .book, .image-card):is(:hover, :active) {
+:is(.action, a.tag, .book):is(:hover, :active) {
   box-shadow: 1px 1px;
   transform: translate(2px, 2px);
 }
