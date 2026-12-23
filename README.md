@@ -100,6 +100,7 @@ Utiliser un dossier vide pour chaque nouvel export. Le module `courses` y lit le
 * `generator/pdf/` construit les recueils et les variantes. `generator/html/` transforme les chapitres avec Pandoc et KaTeX. Les modèles LaTeX sont sous `generator/templates/`.
 * `modules/courses/` raccorde l’export à Nuxt et enregistre les routes de l’API et du prérendu.
 * `app/composables/useCatalogue.ts` charge les index des classes sans télécharger les chapitres. La recherche est définie dans `app/site/search.ts`.
+* `app/pages/index.vue` assemble les sections de l’accueil définies dans `app/components/Home/`. Pour ajouter un lien utile, complète la liste de `HomeResources.vue` et place son illustration dans `public/images/index/<id>.svg`.
 * `modules/courses/lesson.ts` prépare le sommaire, les titres et les corrections lors du rendu du chapitre. Les liens `#correction-1`, `#correction-2`, etc. sont aussi utilisés par les PDF.
 * `MathDocument.vue` gère le zoom et l’impression d’un exercice. Les composants `LessonPdf.vue` et `LessonResources.vue` présentent les documents associés.
 

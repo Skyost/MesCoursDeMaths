@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const route = useRoute()
 const theme = useUpdateTheme()
 </script>
 
@@ -6,9 +7,9 @@ const theme = useUpdateTheme()
   <Html :data-bs-theme="theme">
     <nuxt-loading-indicator color="#ff95c9" />
     <page-navbar />
-    <main class="wrapper">
+    <main :class="{ wrapper: !route.meta.fullWidth }">
       <slot />
     </main>
-    <page-footer />
+    <page-footer :class="{ 'border-top-0': route.meta.fullWidth }" />
   </Html>
 </template>

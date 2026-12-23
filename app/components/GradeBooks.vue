@@ -2,7 +2,10 @@
 import type { CatalogueGrade } from '~/types'
 import { getGradeRoute } from '~/site/lessons'
 
-defineProps<{ grades: CatalogueGrade[] }>()
+defineProps<{
+  grades: CatalogueGrade[]
+  compact?: boolean
+}>()
 
 const ordinal = (grade: CatalogueGrade) => {
   if (grade.id === 'premiere-stmg') {
@@ -22,7 +25,10 @@ const covers: Record<string, string> = {
 </script>
 
 <template>
-  <div class="books">
+  <div
+    class="books"
+    :class="{ compact }"
+  >
     <nuxt-link
       v-for="grade in grades"
       :key="grade.id"
@@ -36,6 +42,7 @@ const covers: Record<string, string> = {
         <small v-if="grade.id === 'premiere-stmg'">STMG</small>
       </span>
       <svg
+        class="diagram"
         viewBox="0 0 64 56"
         fill="none"
         stroke="currentColor"
@@ -54,11 +61,13 @@ const covers: Record<string, string> = {
 <style lang="scss" scoped>
 .books {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 1.6vw, 24px);
 
-  @media (width <= 1080px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (width > 1080px) {
+    &:not(.compact) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
 
   @media (width <= 600px) {
@@ -88,15 +97,15 @@ const covers: Record<string, string> = {
     width: 10px;
     background: repeating-linear-gradient(135deg, transparent 0 4px, currentcolor 4px 5.5px);
   }
+}
 
-  svg {
-    width: 58px;
-    height: 53px;
-    transform: rotate(8deg);
-    overflow: visible;
-    align-self: flex-end;
-    margin-right: 5px;
-  }
+.diagram {
+  width: 58px;
+  height: 53px;
+  transform: rotate(8deg);
+  overflow: visible;
+  align-self: flex-end;
+  margin-right: 5px;
 }
 
 .grade {
@@ -128,15 +137,64 @@ const covers: Record<string, string> = {
   .book {
     min-height: 152px;
     padding: 13px 8px 13px 17px;
+  }
 
-    svg {
-      width: 48px;
-      height: 44px;
-    }
+  .diagram {
+    width: 48px;
+    height: 44px;
   }
 
   .count {
     font-size: clamp(12px, 3.5vw, 14px);
+  }
+}
+
+.compact {
+  flex: 1;
+  row-gap: 24px;
+
+  .book {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    min-height: 139px;
+    padding: 21px 17px 14px 25px;
+  }
+
+  .grade {
+    font-size: clamp(28px, 27cqi, 49px);
+  }
+
+  .diagram {
+    width: clamp(30px, 30cqi, 55px);
+    height: auto;
+    margin-right: 1px;
+    align-self: start;
+  }
+
+  .count {
+    align-self: end;
+    grid-column: 1 / -1;
+  }
+
+  @media (width <= 740px) {
+    .book {
+      padding: 16px 10px 12px 19px;
+      min-height: 114px;
+    }
+
+    .grade {
+      font-size: min(38px, 27cqi);
+    }
+
+    .diagram {
+      width: min(42px, 30cqi);
+    }
+  }
+
+  @media (width <= 600px) {
+    row-gap: 18px;
   }
 }
 </style>
