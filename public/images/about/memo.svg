@@ -1,0 +1,83 @@
+<svg viewBox="0 0 570 414" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#171513"/>
+    </pattern>
+    <path id="shine" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3-20 0Q-3 -3 0 -23Z"/>
+    <g id="trainer">
+      <path d="M-16 -5C-21 7-47 4-53 23Q-58 45-42 45H33Q43 42 39 22L30 -5Z" fill="#ff95c9"/>
+      <path d="M-50 17Q-24 13-22 38H-52Q-58 28-50 17Z" fill="white"/>
+      <path d="M-54 34Q-3 38 40 33Q45 46 35 47H-46Q-57 47-54 34Z" fill="white"/>
+      <path d="M-16 5l8 9M-6 2l8 9M14 26l11-12M23 27l8-8" fill="none" stroke-width="3"/>
+      <rect x="-16" y="-12" width="48" height="14" rx="6" fill="white"/>
+    </g>
+    <g id="lens">
+      <circle r="41" fill="white" stroke-width="6"/>
+      <path d="M-31 -5Q-26 -28-4 -31" stroke="#c8e0ff" fill="none" stroke-width="6"/>
+      <ellipse cx="-5" rx="10" ry="19" fill="#171513" stroke="none"/>
+      <circle cx="-8" cy="-9" r="3" fill="white" stroke="none"/>
+    </g>
+  </defs>
+
+  <g stroke="#171513" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <ellipse cx="273" cy="393" rx="145" ry="10" stroke="none" fill="url(#dots)"/>
+    <path d="M230 243Q241 337 158 310M311 255Q344 279 339 349" stroke-width="17"/>
+    <use href="#trainer" transform="translate(152 311) rotate(34)"/>
+    <use href="#trainer" transform="translate(331 343) rotate(-4)"/>
+    <path d="M183 190Q91 235 85 146M365 148Q423 139 451 195" stroke-width="16"/>
+
+    <!-- The cover, pages and bookmark of Mémo. -->
+    <g transform="translate(268 158) rotate(-9)">
+      <rect x="-102" y="-99" width="220" height="223" rx="23" fill="#171513"/>
+      <rect x="-106" y="-104" width="218" height="220" rx="21" fill="#548bf8"/>
+      <path d="M-83 70H104Q98 88 104 109H-83Q-101 109-101 90T-83 70Z" fill="#fffdf3"/>
+      <path d="M-83 92H90M-75 100H65" stroke-width="2.5"/>
+      <path d="M-109 88V-91Q-109-113-86-113H86Q102-113 102-96V66Q102 81 86 81H-86Q-109 81-109 101Z" fill="#92beff" stroke-width="5"/>
+      <path d="M-86-111Q-107-111-107-91V88Q-100 79-86 79Z" fill="#5893f9"/>
+      <path d="M-97-89V-28" stroke="white" stroke-width="3"/>
+      <path d="M39-112H74V-58L57-70 39-58Z" fill="#ffe357"/>
+      <path d="M-95-20L-81-18M74-18L100-22M-10-19Q-1-26 8-19" stroke-width="7"/>
+      <use href="#lens" x="-50" y="-16"/>
+      <use href="#lens" x="48" y="-16"/>
+      <path d="M-75-63Q-63-75-47-72M14-62Q24-71 30-70" stroke-width="5"/>
+      <g fill="#ff8fa8" stroke="none">
+        <ellipse cx="-61" cy="37" rx="13" ry="6"/>
+        <ellipse cx="58" cy="37" rx="13" ry="6"/>
+      </g>
+      <path d="M-24 34Q-2 40 21 32Q18 61 0 62Q-18 63-24 34Z" fill="#171513"/>
+      <path d="M-14 54Q-7 44 12 48Q3 66-14 54Z" stroke="none" fill="#ff95c9"/>
+    </g>
+
+    <!-- Waving hand. -->
+    <g transform="translate(85 139) rotate(-18)" fill="white">
+      <path d="M-21 7C-39-5-50-40-40-44Q-32-49-22-29L-28-63C-29-79-11-79-9-66L-3-39 0-77C1-91 19-89 19-74L18-38 27-60C33-73 47-65 44-52L38-27C53-43 68-32 58-19L39 0Q31 12 19 14Z"/>
+      <path d="M-3-5Q-3-22 18-21M38-27L27-16" fill="none"/>
+      <rect x="-28" y="6" width="57" height="17" rx="8"/>
+    </g>
+
+    <!-- Pencil and the hand wrapped around it. -->
+    <g transform="translate(458 189) rotate(23)">
+      <rect x="-23" y="-141" width="46" height="53" rx="11" fill="#ff95c9"/>
+      <path d="M-23-104H23V88L0 139-23 88Z" fill="#ffe357"/>
+      <path d="M9-96H22V87L9 92Z" stroke="none" fill="#ffb546"/>
+      <path d="M-8-92V89M8-92V89" stroke-width="3"/>
+      <rect x="-24" y="-113" width="48" height="26" rx="3" fill="white"/>
+      <path d="M-23-103H23" stroke-width="2.6"/>
+      <path d="M-23 86L-8 92 8 86 23 90 0 139Z" fill="#fff4dd"/>
+      <path d="M-8 122H8L0 139Z" fill="#171513"/>
+      <g fill="white">
+        <path d="M-30-10C-43-13-41 30-26 33L-10 33V-15Z"/>
+        <rect x="-43" y="-12" width="15" height="51" rx="7" transform="rotate(-8 -35 14)"/>
+        <path d="M-20 34Q-32 30-29 12L-17-19Q-10-33 9-27L29-22Q47-18 42-5L38 0Q47 11 36 20Q39 34 21 37Z"/>
+        <path d="M38 0L14-4M36 20L13 16" fill="none"/>
+        <path d="M-26 23Q-36 17-28-5L-17-21Q-9-29 6-24L17-19Q30-11 20-2Q15 2 3-1L-3-2Q-8 10-17 11"/>
+      </g>
+    </g>
+
+    <use href="#shine" transform="translate(135 47) scale(.8)" fill="white"/>
+    <use href="#shine" transform="translate(49 254) scale(.94)" fill="#ff95c9"/>
+    <use href="#shine" transform="translate(517 266) scale(.76)" fill="white"/>
+    <path d="M395 48l19-20M408 62l28-10M38 96l-17-11M33 114l-22-2M87 332l-20 9M96 345l-9 12"/>
+    <path d="M411 348l22-9 2 20 24-9 2 22 22-8" stroke-width="6"/>
+  </g>
+</svg>

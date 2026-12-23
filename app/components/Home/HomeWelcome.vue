@@ -3,7 +3,7 @@ import siteMeta from '~/site/meta'
 </script>
 
 <template>
-  <section class="welcome">
+  <section class="welcome notepaper">
     <h2>Bienvenue&#8239;!</h2>
     <p>
       Je suis <nuxt-link to="/a-propos/">{{ siteMeta.author }}</nuxt-link>, professeur agrégé de mathématiques.
@@ -25,37 +25,8 @@ import siteMeta from '~/site/meta'
 
 <style lang="scss" scoped>
 .welcome {
-  --line-height: 29px;
-
-  position: relative;
-  color: var(--ink);
-  background: repeating-linear-gradient(#fff 0 calc(var(--line-height) - 1px), #d6e5fa 0 var(--line-height));
-  border: 2.5px solid;
-  box-shadow: 5px 5px;
-  padding: 32px 27px 19px 36px;
-  margin: 4px 4px 1px;
-  transform: rotate(1.3deg);
   display: flex;
   flex-direction: column;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 20px;
-    border-left: 1.5px solid #ff9aab;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    width: 110px;
-    height: 29px;
-    background: repeating-linear-gradient(-50deg, var(--pink) 0 7px, #ffbadd 7px 12px);
-    border: 2px solid;
-    transform: translateX(-50%) rotate(-6deg);
-  }
 
   h2 {
     font-size: clamp(1.95rem, 2.4vw, 2.25rem);
@@ -63,7 +34,6 @@ import siteMeta from '~/site/meta'
   }
 
   p {
-    line-height: var(--line-height);
     font-weight: 500;
     text-wrap: pretty;
   }
@@ -92,7 +62,6 @@ import siteMeta from '~/site/meta'
     display: grid;
     grid-template-columns: 1fr 30%;
     column-gap: 22px;
-    transform: rotate(0.6deg);
 
     .friends {
       grid-column: 2;
@@ -105,7 +74,6 @@ import siteMeta from '~/site/meta'
 @media (width <= 740px) {
   .welcome {
     display: block;
-    padding: 28px 19px 16px 32px;
 
     p {
       font-size: 1.04rem;

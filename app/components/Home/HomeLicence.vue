@@ -8,7 +8,7 @@ const licenceUrl = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr'
 <template>
   <section
     id="licence"
-    class="licence"
+    class="licence mint-band"
   >
     <div class="wrapper">
       <div class="heading">
@@ -45,10 +45,6 @@ const licenceUrl = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr'
 
 <style lang="scss" scoped>
 .licence {
-  border-block: 3px solid;
-  color: var(--ink);
-  background: #c4f7e3;
-
   .wrapper {
     padding-block: clamp(32px, 3.1vw, 48px);
     display: grid;

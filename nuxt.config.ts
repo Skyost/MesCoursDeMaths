@@ -72,7 +72,9 @@ export default defineNuxtConfig({
       ...preview ? ['**/*.checksums'] : []
     ],
     prerender: {
-      routes: ['/']
+      routes: ['/', '/a-propos/', '/cours/'],
+      // Both URL forms write to the same index.html. Render only the canonical one.
+      ignore: [/^\/(a-propos|cours)$/]
     }
   },
 
