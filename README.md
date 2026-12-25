@@ -135,6 +135,17 @@ Le fichier `courses.key` contient les empreintes des sources pour l’ensemble d
 Le [Worker de déploiement](.github/cloudflare/README.md) vérifie l’identité du workflow avant de déclencher la publication.
 La production conserve son workflow et sa branche `gh-pages`.
 
+### Miroir sur La Forge des communs numériques éducatifs
+
+Le [workflow de synchronisation](.github/workflows/forge.yml) copie la branche `main` du site et son historique vers [La Forge](https://forge.apps.education.fr/) à chaque push sur `main`. Les autres branches, les tags et le dépôt des cours restent indépendants.
+
+1. Crée un projet vide sur La Forge, sans README ni commit initial.
+2. Crée un [jeton d’accès de projet](https://docs.gitlab.com/user/project/settings/project_access_tokens/) avec la seule portée `write_repository`. Choisis un rôle autorisé à pousser sur `main`, y compris si elle est protégée.
+3. Dans les paramètres GitHub du dépôt, sous **Secrets and variables → Actions**, enregistre le jeton dans le secret `FORGE_TOKEN`. Ajoute ensuite la variable `FORGE_PROJECT` avec le chemin du projet, par exemple `mon-groupe/mes-cours-de-maths`, sans le domaine ni le suffixe `.git`.
+
+Le workflow reste inactif tant que `FORGE_PROJECT` est vide. Pour initialiser le miroir ou reprendre la synchronisation après un renouvellement du jeton, lance **Actions → Miroir sur La Forge → Run workflow** sur `main`.
+Le workflow relit toujours la dernière révision de `main` sur GitHub. Si les historiques divergent, le push échoue pour préserver les commits propres à La Forge.
+
 ## Licence
 
 Ce projet est disponible sous licence [GNU GPL v3](https://github.com/Skyost/MesCoursDeMaths/blob/main/LICENSE).
