@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Statistiques descriptives</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-5 50 50)">
+    <path d="M10 24V72M90 24V72M10 48H90" fill="none" stroke="#171513" stroke-width="4.2"/>
+    <rect x="28" y="20" width="46" height="56" rx="0" fill="#92beff" stroke-width="3.8"/>
+    <rect x="28" y="20" width="21" height="56" rx="0" fill="#68e6b7" stroke-width="3.8"/>
+    <path d="M49 16V80" fill="none" stroke="#171513" stroke-width="4.2"/>
+    </g>
+    <g transform="translate(82 15)">
+    <g transform="scale(0.79)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>

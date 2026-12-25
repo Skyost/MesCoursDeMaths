@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Transformations du plan</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-8 50 50)">
+    <path d="M10 87V63L25 50 40 63V87Z" fill="#ff95c9" stroke="#171513" stroke-width="3.8"/>
+    <path d="M57 55V31L72 18 87 31V55Z" fill="#68e6b7" stroke="#171513" stroke-width="3.8"/>
+    <path d="M22 87V73H29V87M69 55V41H76V55" fill="none" stroke="#171513" stroke-width="3.3"/>
+    <g transform="translate(41 73)">
+    <g transform="rotate(-34.38034472384487 0 0)">
+    <path d="M0 -3.5H32.04345773288535V-10L46.04345773288535 0L32.04345773288535 10V3.5H0Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+    <g transform="translate(14 46)">
+    <g transform="rotate(-34.38034472384487 0 0)">
+    <path d="M0 -3.5H32.04345773288535V-10L46.04345773288535 0L32.04345773288535 10V3.5H0Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Probabilités</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(50 50)">
+    <g transform="scale(1.04)">
+    <circle cx="0" cy="0" r="36" fill="#ffe357" stroke-width="3.8"/>
+    <path d="M0-36A36 36 0 0 1 36 0H0Z" fill="#ff8177" stroke="#171513" stroke-width="3.8"/>
+    <path d="M0 36A36 36 0 0 1-36 0H0Z" fill="#92beff" stroke="#171513" stroke-width="3.8"/>
+    <path d="M0 36A36 36 0 0 0 36 0H0Z" fill="#68e6b7" stroke="#171513" stroke-width="3.8"/>
+    <g transform="translate(0 0)">
+    <g transform="rotate(-45 0 0)">
+    <path d="M0 -3.5H15.698484809834998V-10L29.698484809834998 0L15.698484809834998 10V3.5H0Z" fill="#fffef9" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+    <circle cx="0" cy="0" r="5" fill="#171513" stroke-width="0"/>
+    </g>
+    </g>
+    <g transform="translate(19 25)">
+    <g transform="rotate(0 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+    <g transform="translate(84 74)">
+    <g transform="scale(0.72)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#fffef9" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>

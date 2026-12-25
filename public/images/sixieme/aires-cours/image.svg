@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Aires</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-9 50 50)">
+    <rect x="19" y="18" width="68" height="68" rx="3" fill="#171513" stroke-width="3.8"/>
+    <rect x="15" y="13" width="68" height="68" rx="3" fill="#fffef9" stroke-width="3.8"/>
+    <path d="M15 13H49V47H83V81H15Z" fill="#68e6b7" stroke="#171513" stroke-width="3.1"/>
+    <path d="M32 13v68M15 30h68" fill="none" stroke="#171513" stroke-width="2.4"/>
+    <path d="M49 13v68M15 47h68" fill="none" stroke="#171513" stroke-width="2.4"/>
+    <path d="M66 13v68M15 64h68" fill="none" stroke="#171513" stroke-width="2.4"/>
+    </g>
+    <g transform="translate(80 16)">
+    <g transform="scale(1)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>

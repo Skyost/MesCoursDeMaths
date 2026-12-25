@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Échantillonnage</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(5 50 50)">
+    <circle cx="41" cy="43" r="32" fill="#92beff" stroke-width="3.8"/>
+    <path d="M65 70L82 89Q92 90 91 81L71 63Z" fill="#ffe357" stroke="#171513" stroke-width="3.8"/>
+    <circle cx="41" cy="43" r="25" fill="#fffef9" stroke-width="3"/>
+    <circle cx="33" cy="32" r="4.9" fill="#ff95c9" stroke-width="0"/>
+    <circle cx="31" cy="52" r="5.4" fill="#68e6b7" stroke-width="0"/>
+    <circle cx="53" cy="38" r="5.4" fill="#b2a1ff" stroke-width="0"/>
+    <circle cx="48" cy="56" r="4.2" fill="#171513" stroke-width="0"/>
+    <circle cx="79" cy="17" r="4.5" fill="#171513" stroke-width="0"/>
+    <circle cx="15" cy="85" r="5.2" fill="#171513" stroke-width="0"/>
+    <circle cx="47" cy="86" r="4.4" fill="#ff8177" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{B as e,It as t,Lt as n,X as r,Y as i,ht as a,n as o,pt as s,rt as c,tt as l,wt as u}from"#entry";import{c as d,n as f,s as p,t as m}from"./BDBuXflH.js";var h=c({__name:`default`,setup(c){let h=e(),g=d();return(e,c)=>(s(),r(o,{"data-bs-theme":t(g)},{default:u(()=>[l(p,{color:`#ff95c9`}),l(f),i(`main`,{class:n({wrapper:!t(h).meta.fullWidth})},[a(e.$slots,`default`)],2),l(m,{class:n({"border-top-0":t(h).meta.fullWidth})},null,8,[`class`])]),_:3},8,[`data-bs-theme`]))}});export{h as default};

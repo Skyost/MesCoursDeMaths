@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Croisement de deux variables</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-5 50 50)">
+    <rect x="14" y="22" width="77" height="64" rx="4" fill="#171513" stroke-width="3.8"/>
+    <rect x="10" y="17" width="77" height="64" rx="4" fill="#fffef9" stroke-width="3.8"/>
+    <rect x="10" y="17" width="77" height="20" rx="2" fill="#92beff" stroke-width="3.8"/>
+    <rect x="10" y="37" width="25" height="44" rx="1" fill="#ffe357" stroke-width="3.8"/>
+    <path d="M35 17V81M61 17V81M10 59H87" fill="none" stroke="#171513" stroke-width="3"/>
+    <rect x="35" y="37" width="26" height="22" rx="0" fill="#68e6b7" stroke-width="3.2"/>
+    <circle cx="48" cy="48" r="4.5" fill="#171513" stroke-width="0"/>
+    <path d="M47 22v9M42 26l5 5 5-5M17 48h11l-5-5M28 48l-5 5" fill="none" stroke="#171513" stroke-width="2.8"/>
+    </g>
+  </g>
+</svg>

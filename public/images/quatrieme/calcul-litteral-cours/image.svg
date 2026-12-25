@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Calcul littéral</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-6 50 50)">
+    <rect x="14" y="22" width="78" height="59" rx="5" fill="#171513" stroke-width="3.8"/>
+    <rect x="9" y="17" width="78" height="59" rx="5" fill="#92beff" stroke-width="3.8"/>
+    <g transform="translate(23 46)">
+    <g transform="scale(0.87)">
+    <path d="M-7-5C-3-15 12-10 5 0L-7 10H7" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+    </g>
+    <g transform="translate(41 46)">
+    <g transform="scale(0.68)">
+    <path d="M-12-8Q-4-17 0 0T12 8M-10 10L10-10" fill="none" stroke="#171513" stroke-width="4.5"/>
+    </g>
+    </g>
+    <g transform="translate(58 46)">
+    <path d="M-5.4 0H5.4M0-5.4V5.4" fill="none" stroke="#171513" stroke-width="3.5"/>
+    </g>
+    <g transform="translate(74 46)">
+    <g transform="scale(0.9)">
+    <path d="M-5-5L1-10V10M-5 10H7" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+    </g>
+    <rect x="52" y="70" width="26" height="6" rx="2" fill="#fffef9" stroke-width="3"/>
+    </g>
+    <g transform="translate(83 14)">
+    <g transform="scale(0.77)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>

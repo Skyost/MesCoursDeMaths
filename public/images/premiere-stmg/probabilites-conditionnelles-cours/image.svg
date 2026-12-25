@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Probabilités conditionnelles</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 50L45 25M13 50L45 75M45 25L83 11M45 25L83 39M45 75L83 61M45 75L83 89" fill="none" stroke="#171513" stroke-width="3.8"/>
+    <circle cx="13" cy="50" r="7" fill="#fffef9" stroke-width="3.8"/>
+    <circle cx="45" cy="25" r="8" fill="#68e6b7" stroke-width="3.8"/>
+    <circle cx="45" cy="75" r="8" fill="#ff95c9" stroke-width="3.8"/>
+    <circle cx="83" cy="11" r="6.6" fill="#ffe357" stroke-width="3.8"/>
+    <circle cx="83" cy="39" r="6.6" fill="#92beff" stroke-width="3.8"/>
+    <circle cx="83" cy="61" r="6.6" fill="#ffe357" stroke-width="3.8"/>
+    <circle cx="83" cy="89" r="6.6" fill="#92beff" stroke-width="3.8"/>
+  </g>
+</svg>

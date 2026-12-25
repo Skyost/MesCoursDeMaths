@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Fonctions polynômiales du troisième degré</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 49H91l-6-5M91 49l-6 5M49 91V9l-5 6M49 9l5 6" fill="none" stroke="#171513" stroke-width="3.4"/>
+    <path d="M13 85C37 7 61 91 85 13" fill="none" stroke="#171513" stroke-width="9.5"/>
+    <path d="M13 85C37 7 61 91 85 13" fill="none" stroke="#ff95c9" stroke-width="4.5"/>
+  </g>
+</svg>

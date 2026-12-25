@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Proportions et évolutions</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-6 50 50)">
+    <path d="M9 34L36 8H82Q89 8 89 16V66L62 92 9 40Z" fill="#ff95c9" stroke="#171513" stroke-width="4"/>
+    <circle cx="74" cy="23" r="6" fill="#fffef9" stroke-width="3.5"/>
+    <g transform="translate(48 48)">
+    <g transform="scale(1.05)">
+    <path d="M-13 16L13-16" fill="none" stroke="#171513" stroke-width="5"/>
+    <circle cx="-11" cy="-9" r="5.5" fill="#fffef9" stroke-width="4.2"/>
+    <circle cx="11" cy="9" r="5.5" fill="#fffef9" stroke-width="4.2"/>
+    </g>
+    </g>
+    </g>
+  </g>
+</svg>

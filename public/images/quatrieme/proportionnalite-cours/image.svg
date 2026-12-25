@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Proportionnalité</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 73H91l-6-5M91 73l-6 5M24 91V9l-5 6M24 9l5 6" fill="none" stroke="#171513" stroke-width="3.4"/>
+    <path d="M24 73L81 16" fill="none" stroke="#171513" stroke-width="9"/>
+    <path d="M24 73L81 16" fill="none" stroke="#68e6b7" stroke-width="4"/>
+    <g stroke-dasharray="4.5 6">
+    <path d="M45 73V52H24M68 73V29H24" fill="none" stroke="#171513" stroke-width="2.7"/>
+    </g>
+    <circle cx="45" cy="52" r="5" fill="#ffe357" stroke-width="3.2"/>
+    <circle cx="68" cy="29" r="5" fill="#ff95c9" stroke-width="3.2"/>
+  </g>
+</svg>

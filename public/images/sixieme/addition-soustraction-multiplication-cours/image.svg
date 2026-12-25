@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Addition, soustraction et multiplication</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-9 50 50)">
+    <g transform="translate(30 30)">
+    <rect x="-13.5" y="-12.5" width="33" height="33" rx="6" fill="#171513" stroke-width="3.8"/>
+    <rect x="-16.5" y="-16.5" width="33" height="33" rx="6" fill="#92beff" stroke-width="3.8"/>
+    <g transform="translate(0 0)">
+    <path d="M-10 0H10M0-10V10" fill="none" stroke="#171513" stroke-width="5"/>
+    </g>
+    </g>
+    <g transform="translate(70 30)">
+    <rect x="-13.5" y="-12.5" width="33" height="33" rx="6" fill="#171513" stroke-width="3.8"/>
+    <rect x="-16.5" y="-16.5" width="33" height="33" rx="6" fill="#ff95c9" stroke-width="3.8"/>
+    <path d="M-10 0H10" fill="none" stroke="#171513" stroke-width="5"/>
+    </g>
+    <g transform="translate(49 69)">
+    <rect x="-13.5" y="-12.5" width="33" height="33" rx="6" fill="#171513" stroke-width="3.8"/>
+    <rect x="-16.5" y="-16.5" width="33" height="33" rx="6" fill="#ffe357" stroke-width="3.8"/>
+    <g transform="translate(0 0)">
+    <path d="M-7 -7L7 7M-7 7L7 -7" fill="none" stroke="#171513" stroke-width="5"/>
+    </g>
+    </g>
+    </g>
+  </g>
+</svg>

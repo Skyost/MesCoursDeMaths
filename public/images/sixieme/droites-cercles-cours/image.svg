@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Droites et cercles</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="46" cy="52" r="32" fill="#92beff" stroke-width="3.8"/>
+    <path d="M7 79L90 22" fill="none" stroke="#171513" stroke-width="4.4"/>
+    <circle cx="46" cy="52" r="5.3" fill="#ffe357" stroke-width="3.8"/>
+    <path d="M21 43L27 35" fill="none" stroke="#fffef9" stroke-width="4"/>
+    <g transform="translate(78 74)">
+    <g transform="scale(0.86)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+    <g transform="translate(29 20)">
+    <g transform="rotate(0 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+  </g>
+</svg>

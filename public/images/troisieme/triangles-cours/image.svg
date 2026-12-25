@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Triangles</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-6 50 50)">
+    <path d="M8 78L40 14 92 78Z" fill="#ffe357" stroke="#171513" stroke-width="4.2"/>
+    <path d="M40 14V78H92Z" fill="#68e6b7" stroke="#171513" stroke-width="3.8"/>
+    <g stroke-dasharray="4.5 6">
+    <path d="M40 14V78" fill="none" stroke="#171513" stroke-width="3"/>
+    </g>
+    <path d="M40 65H53V78" fill="none" stroke="#171513" stroke-width="3.3"/>
+    <circle cx="40" cy="14" r="4.2" fill="#171513" stroke-width="0"/>
+    </g>
+    <g transform="translate(77 23)">
+    <g transform="scale(0.81)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ff95c9" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>

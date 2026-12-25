@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Angles</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-5 50 50)">
+    <path d="M9 74A41 41 0 0 1 91 74Z" fill="#ffe357" stroke="#171513" stroke-width="3.8"/>
+    <path d="M27 74A23 23 0 0 1 73 74Z" fill="#fffef9" stroke="#171513" stroke-width="3.8"/>
+    <g transform="rotate(-72 50 74)">
+    <path d="M50 33V43" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(-54 50 74)">
+    <path d="M50 33V39" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(-36 50 74)">
+    <path d="M50 33V43" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(-18 50 74)">
+    <path d="M50 33V39" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(0 50 74)">
+    <path d="M50 33V43" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(18 50 74)">
+    <path d="M50 33V39" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(36 50 74)">
+    <path d="M50 33V43" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(54 50 74)">
+    <path d="M50 33V39" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <g transform="rotate(72 50 74)">
+    <path d="M50 33V43" fill="none" stroke="#171513" stroke-width="2.9"/>
+    </g>
+    <path d="M50 74L72 25 86 31Z" fill="#ff8177" stroke="#171513" stroke-width="3.2"/>
+    <circle cx="50" cy="74" r="4" fill="#171513" stroke-width="0"/>
+    <path d="M9 80H91" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

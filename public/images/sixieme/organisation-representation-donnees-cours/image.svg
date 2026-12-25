@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Organisation et représentation des données</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="15" y="52" width="17" height="31" rx="2" fill="#ff95c9" stroke-width="3.8"/>
+    <rect x="40" y="29" width="17" height="54" rx="2" fill="#92beff" stroke-width="3.8"/>
+    <rect x="65" y="12" width="17" height="71" rx="2" fill="#68e6b7" stroke-width="3.8"/>
+    <path d="M8 83H94" fill="none" stroke="#171513" stroke-width="4.4"/>
+    <path d="M10 40L30 20 33 31 50 13M37 13H50V25" fill="none" stroke="#171513" stroke-width="4"/>
+  </g>
+</svg>

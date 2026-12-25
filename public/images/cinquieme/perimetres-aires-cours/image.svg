@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Périmètres et aires</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-4 50 50)">
+    <path d="M12 14H83V44H53V84H12Z" fill="#68e6b7" stroke="#171513" stroke-width="4.1"/>
+    <g stroke-dasharray="4.5 6">
+    <path d="M12 44H53V14" fill="none" stroke="#171513" stroke-width="3"/>
+    </g>
+    <path d="M63 55H84V79" fill="none" stroke="#171513" stroke-width="4"/>
+    <path d="M63 61h14v18H63Z" fill="#ffe357" stroke="#171513" stroke-width="3.2"/>
+    </g>
+  </g>
+</svg>

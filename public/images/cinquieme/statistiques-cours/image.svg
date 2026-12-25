@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Statistiques</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-7 50 50)">
+    <path d="M46 15A36 36 0 1 0 82 51H46Z" fill="#92beff" stroke="#171513" stroke-width="3.8"/>
+    <path d="M54 7V43H90A36 36 0 0 0 54 7Z" fill="#ffe357" stroke="#171513" stroke-width="3.8"/>
+    <path d="M46 51L21 77A36 36 0 0 0 82 51Z" fill="#ff8177" stroke="#171513" stroke-width="3.8"/>
+    </g>
+    <g transform="translate(19 25)">
+    <g transform="rotate(0 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+  </g>
+</svg>

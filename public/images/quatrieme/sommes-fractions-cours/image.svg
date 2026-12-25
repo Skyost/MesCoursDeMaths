@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Sommes de fractions</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(29 31)">
+    <g transform="rotate(-15 0 0)">
+    <circle cx="0" cy="0" r="20" fill="#fffef9" stroke-width="3.8"/>
+    <path d="M0-20A20 20 0 0 1 0 20Z" fill="#68e6b7" stroke="#171513" stroke-width="3.5"/>
+    <path d="M-20 0H20" fill="none" stroke="#171513" stroke-width="2.7"/>
+    </g>
+    </g>
+    <g transform="translate(50 53)">
+    <path d="M-9 0H9M0-9V9" fill="none" stroke="#171513" stroke-width="4.2"/>
+    </g>
+    <g transform="translate(71 73)">
+    <g transform="rotate(12 0 0)">
+    <circle cx="0" cy="0" r="20" fill="#fffef9" stroke-width="3.8"/>
+    <path d="M0-20A20 20 0 0 1 20 0H0Z" fill="#ff8177" stroke="#171513" stroke-width="3.4"/>
+    <path d="M-20 0H0V20" fill="none" stroke="#171513" stroke-width="2.8"/>
+    </g>
+    </g>
+    <g transform="translate(77 23)">
+    <g transform="scale(1)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+    <g transform="translate(25 75)">
+    <g transform="rotate(-90 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+  </g>
+</svg>

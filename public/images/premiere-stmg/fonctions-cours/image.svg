@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Notion de fonction</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 78H91l-6-5M91 78l-6 5M22 91V9l-5 6M22 9l5 6" fill="none" stroke="#171513" stroke-width="3.4"/>
+    <path d="M13 69C38-23 63 117 88 16" fill="none" stroke="#171513" stroke-width="9.2"/>
+    <path d="M13 69C38-23 63 117 88 16" fill="none" stroke="#b2a1ff" stroke-width="4.2"/>
+  </g>
+</svg>

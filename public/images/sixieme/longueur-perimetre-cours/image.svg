@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Longueur et périmètre</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-37 50 50)">
+    <rect x="10" y="38" width="83" height="29" rx="3" fill="#171513" stroke-width="3.8"/>
+    <rect x="7" y="34" width="83" height="29" rx="3" fill="#ffe357" stroke-width="3.8"/>
+    <path d="M13 34v13" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M22 34v7" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M31 34v13" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M40 34v7" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M49 34v13" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M58 34v7" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M67 34v13" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M76 34v7" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M85 34v13" fill="none" stroke="#171513" stroke-width="2.8"/>
+    <path d="M14 54H31" fill="none" stroke="#fffef9" stroke-width="3"/>
+    </g>
+    <g transform="translate(71 73)">
+    <g transform="scale(1)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ff95c9" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+    <g transform="translate(23 39)">
+    <g transform="rotate(0 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+  </g>
+</svg>

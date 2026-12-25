@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Théorèmes de Pythagore et de Thalès</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-5 50 50)">
+    <path d="M12 82V14L89 82Z" fill="#b2a1ff" stroke="#171513" stroke-width="4.3"/>
+    <path d="M12 14V48H50.5Z" fill="#68e6b7" stroke="#171513" stroke-width="3.8"/>
+    <path d="M12 67H27V82M27 42l7 6-7 6M44 76l7 6-7 6" fill="none" stroke="#171513" stroke-width="3.5"/>
+    </g>
+    <g transform="translate(68 20)">
+    <g transform="scale(1)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>

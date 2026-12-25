@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Solides</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(50 50)">
+    <g transform="scale(1.08)">
+    <path d="M0-36L34-19V18L0 36-34 18V-19Z" fill="#68e6b7" stroke="#171513" stroke-width="3.8"/>
+    <path d="M-34-19L0-2 34-19 0-36Z" fill="#ffe357" stroke="#171513" stroke-width="3.8"/>
+    <path d="M0-2L34-19V18L0 36Z" fill="#92beff" stroke="#171513" stroke-width="3.8"/>
+    </g>
+    </g>
+    <g stroke-dasharray="4.5 6">
+    <path d="M13 69L50 51 87 69M50 51V11" fill="none" stroke="#171513" stroke-width="2.6"/>
+    </g>
+  </g>
+</svg>

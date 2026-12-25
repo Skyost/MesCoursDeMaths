@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Q as e,a as t,pt as n,tt as r}from"#entry";import{r as i}from"./LQJR-yKY.js";var a={},o={class:`p-5 text-center`};function s(t,a){return n(),e(`div`,o,[r(i,{variant:`primary`,label:`Chargement...`})])}var c=Object.assign(t(a,[[`render`,s],[`__scopeId`,`data-v-d273290a`]]),{__name:`Spinner`});export{c as t};

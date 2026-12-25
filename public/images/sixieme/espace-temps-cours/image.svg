@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Espace et temps</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(8 50 50)">
+    <path d="M41 23V10H58V23" fill="#68e6b7" stroke="#171513" stroke-width="3.8"/>
+    <rect x="36" y="6" width="27" height="9" rx="3" fill="#ffe357" stroke-width="3.8"/>
+    <path d="M70 33L78 23M73 19L83 28" fill="none" stroke="#171513" stroke-width="5"/>
+    <circle cx="50" cy="56" r="35" fill="#92beff" stroke-width="3.8"/>
+    <circle cx="50" cy="56" r="26" fill="#fffef9" stroke-width="3"/>
+    <path d="M50 56V30A26 26 0 0 1 72 69Z" fill="#ff95c9" stroke="#171513" stroke-width="3.3"/>
+    <circle cx="50" cy="56" r="4.3" fill="#171513" stroke-width="0"/>
+    <path d="M30 56h4M50 76v-4" fill="none" stroke="#171513" stroke-width="3.3"/>
+    </g>
+    <g transform="translate(19 35)">
+    <g transform="rotate(0 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+  </g>
+</svg>

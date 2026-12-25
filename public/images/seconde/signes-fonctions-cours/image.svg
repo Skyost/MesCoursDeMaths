@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Signe d’une fonction</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-4 50 50)">
+    <rect x="10" y="25" width="83" height="57" rx="4" fill="#171513" stroke-width="3.8"/>
+    <rect x="7" y="21" width="83" height="57" rx="4" fill="#fffef9" stroke-width="3.8"/>
+    <rect x="7" y="21" width="83" height="20" rx="4" fill="#ffe357" stroke-width="3.8"/>
+    <path d="M8 42H48V77H8Z" fill="#ff8177" stroke="#171513" stroke-width="0"/>
+    <path d="M49 42H89V77H49Z" fill="#68e6b7" stroke="#171513" stroke-width="0"/>
+    <path d="M48 42V78M7 41H90" fill="none" stroke="#171513" stroke-width="3.5"/>
+    <path d="M19 59H35" fill="none" stroke="#171513" stroke-width="4.5"/>
+    <g transform="translate(69 59)">
+    <path d="M-8 0H8M0-8V8" fill="none" stroke="#171513" stroke-width="4.5"/>
+    </g>
+    <circle cx="48" cy="59" r="5.5" fill="#fffef9" stroke-width="3.2"/>
+    <g transform="translate(48 31)">
+    <g transform="scale(0.56)">
+    <path d="M0-10C-10-10-10 10 0 10S10-10 0-10Z" fill="none" stroke="#171513" stroke-width="4.9"/>
+    </g>
+    </g>
+    </g>
+  </g>
+</svg>

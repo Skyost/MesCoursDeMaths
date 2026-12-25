@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Fractions</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-10 50 50)">
+    <rect x="24" y="17" width="60" height="76" rx="8" fill="#171513" stroke-width="3.8"/>
+    <rect x="20" y="12" width="60" height="76" rx="8" fill="#b2a1ff" stroke-width="3.8"/>
+    <g transform="translate(50 32)">
+    <g transform="scale(1)">
+    <path d="M-6-10H6L-2-1C12-3 7 15-7 9" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+    </g>
+    <path d="M29 50H71" fill="none" stroke="#171513" stroke-width="3.8"/>
+    <g transform="translate(50 68)">
+    <g transform="scale(1)">
+    <path d="M4 10V-9L-8 3H8" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+    </g>
+    </g>
+    <g transform="translate(16 26)">
+    <g transform="scale(0.8)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffe357" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>

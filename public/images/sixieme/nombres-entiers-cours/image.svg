@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Nombres entiers</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-12 24 64)">
+    <g transform="translate(24 64)">
+    <rect x="-12.5" y="-11.5" width="31" height="31" rx="6" fill="#171513" stroke-width="3.8"/>
+    <rect x="-15.5" y="-15.5" width="31" height="31" rx="6" fill="#92beff" stroke-width="3.8"/>
+    <g transform="translate(0 0)">
+    <g transform="scale(0.94)">
+    <path d="M-5-5L1-10V10M-5 10H7" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+    </g>
+    </g>
+    </g>
+    <g transform="rotate(7 49 43)">
+    <g transform="translate(49 43)">
+    <rect x="-13" y="-12" width="32" height="32" rx="6" fill="#171513" stroke-width="3.8"/>
+    <rect x="-16" y="-16" width="32" height="32" rx="6" fill="#ffe357" stroke-width="3.8"/>
+    <g transform="translate(0 0)">
+    <g transform="scale(0.96)">
+    <path d="M-7-5C-3-15 12-10 5 0L-7 10H7" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+    </g>
+    </g>
+    </g>
+    <g transform="rotate(-8 74 25)">
+    <g transform="translate(74 25)">
+    <rect x="-13" y="-12" width="32" height="32" rx="6" fill="#171513" stroke-width="3.8"/>
+    <rect x="-16" y="-16" width="32" height="32" rx="6" fill="#ff8177" stroke-width="3.8"/>
+    <g transform="translate(0 0)">
+    <g transform="scale(0.94)">
+    <path d="M-6-10H6L-2-1C12-3 7 15-7 9" fill="none" stroke="#171513" stroke-width="4"/>
+    </g>
+    </g>
+    </g>
+    </g>
+    <g transform="translate(76 75)">
+    <g transform="scale(0.86)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#68e6b7" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+    <g transform="translate(26 35)">
+    <g transform="rotate(-12 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+  </g>
+</svg>

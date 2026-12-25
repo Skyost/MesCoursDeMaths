@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Trigonométrie</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-5 50 50)">
+    <path d="M12 82V15L88 82Z" fill="#ffe357" stroke="#171513" stroke-width="4.4"/>
+    <path d="M12 66H28V82" fill="none" stroke="#171513" stroke-width="3.5"/>
+    <path d="M88 82H59Q59 71 66.24 62.82Z" fill="#ff8177" stroke="#171513" stroke-width="3.3"/>
+    <path d="M53 67Q48 56 41 65Q37 75 49 68L54 61" fill="none" stroke="#171513" stroke-width="3.1"/>
+    </g>
+    <g transform="translate(62 27)">
+    <g transform="rotate(78 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+  </g>
+</svg>

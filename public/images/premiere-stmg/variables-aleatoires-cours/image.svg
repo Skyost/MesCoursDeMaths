@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Variables aléatoires</title>
+  <g stroke="#171513" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(33 33)">
+    <g transform="rotate(-12 0 0)">
+    <g transform="scale(0.9)">
+    <rect x="-22" y="-21" width="50" height="50" rx="8" fill="#171513" stroke-width="3.8"/>
+    <rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffe357" stroke-width="3.8"/>
+    <circle cx="-12" cy="12" r="4.4" fill="#171513" stroke-width="0"/>
+    <circle cx="12" cy="-12" r="4.4" fill="#171513" stroke-width="0"/>
+    <circle cx="12" cy="12" r="4.4" fill="#171513" stroke-width="0"/>
+    <circle cx="-12" cy="-12" r="4.4" fill="#171513" stroke-width="0"/>
+    </g>
+    </g>
+    </g>
+    <g transform="rotate(12 69 67)">
+    <g transform="translate(69 67)">
+    <rect x="-15.5" y="-14.5" width="37" height="37" rx="6" fill="#171513" stroke-width="3.8"/>
+    <rect x="-18.5" y="-18.5" width="37" height="37" rx="6" fill="#b2a1ff" stroke-width="3.8"/>
+    <g transform="translate(0 0)">
+    <g transform="scale(1.08)">
+    <path d="M-12-8Q-4-17 0 0T12 8M-10 10L10-10" fill="none" stroke="#171513" stroke-width="4.5"/>
+    </g>
+    </g>
+    </g>
+    </g>
+    <g transform="translate(28 76)">
+    <g transform="rotate(-80 0 0)">
+    <path d="M-3-7l-5-7M-9 0l-6-2" fill="none" stroke="#171513" stroke-width="3.4"/>
+    </g>
+    </g>
+    <g transform="translate(80 19)">
+    <g transform="scale(0.78)">
+    <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ff95c9" stroke="#171513" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</svg>
