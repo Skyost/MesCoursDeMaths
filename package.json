@@ -6,16 +6,18 @@
   "packageManager": "pnpm@11.15.0",
   "scripts": {
     "dev": "nuxi dev",
+    "courses:generate": "node --env-file-if-exists=.env generator/cli.ts",
     "build": "nuxi build",
     "start": "nuxi start",
     "generate": "nuxi generate",
     "clean": "nuxi cleanup"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
     "@iconify/vue": "^5.0.6",
     "bootstrap": "^5.3.9",
     "bootstrap-vue-next": "^1.5.0",
-    "html2canvas": "^1.4.1",
     "katex": "catalog:",
     "recaptcha-v3": "^1.11.3"
   },
@@ -24,7 +26,6 @@
     "@iconify-json/bi": "^1.2.7",
     "@nabla/vite-plugin-eslint": "^3.0.1",
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/kit": "^4.7.1",
     "@nuxtjs/robots": "7.3.0",
@@ -33,7 +34,6 @@
     "@types/bootstrap": "^5.2.11",
     "@types/node": "^26.6.12",
     "@typescript-eslint/parser": "^8.76.0",
-    "defu": "^6.1.7",
     "eslint": "^10.17.0",
     "modern-tar": "^0.8.7",
     "node-html-parser": "^9.0.22",
@@ -47,7 +47,7 @@
     "stylelint": "^18.2.0",
     "stylelint-config-recommended-vue": "^2.0.0",
     "stylelint-config-standard-scss": "^18.0.0",
-    "that-latex-lib": "^2.2.2",
+    "that-latex-lib": "^3.0.0",
     "typescript": "~6.0.3",
     "vite-plugin-stylelint": "^7.0.0"
   }

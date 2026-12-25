@@ -1,0 +1,135 @@
+name: Préversion
+
+on:
+  push:
+    branches: [refonte-v2]
+  workflow_call:
+    secrets:
+      PERSONAL_ACCESS_TOKEN:
+        required: true
+
+concurrency:
+  group: preview-v2
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    if: github.ref == 'refs/heads/refonte-v2' && (github.repository == 'Skyost/MesCoursDeMaths' || github.repository == 'Skyost/Cours-HD')
+    runs-on: ubuntu-latest
+    env:
+      MATHS_PREVIEW: 'true'
+      MATHS_SNAPSHOT: ${{ github.workspace }}/node_modules/.courses/site
+    steps:
+      - name: Récupérer le site
+        uses: actions/checkout@v7
+        with:
+          repository: Skyost/MesCoursDeMaths
+          ref: refonte-v2
+          persist-credentials: false
+
+      - name: Récupérer les cours
+        uses: actions/checkout@v7
+        with:
+          repository: Skyost/Cours-HD
+          ref: refonte-v2
+          token: ${{ github.repository == 'Skyost/Cours-HD' && github.token || secrets.PERSONAL_ACCESS_TOKEN }}
+          path: .courses
+          persist-credentials: false
+
+      - name: Récupérer la dernière préversion
+        uses: actions/checkout@v7
+        with:
+          repository: Skyost/MesCoursDeMaths
+          ref: v2-pages
+          path: .pages
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Installer et tester
+        run: |
+          pnpm install --frozen-lockfile
+          node --test test/*.test.mjs
+
+      - name: Identifier les ressources à générer
+        id: courses
+        run: node .github/courses.mjs --plan
+
+      - name: Réutiliser les PDF et les figures inchangés
+        if: steps.courses.outputs.generate == 'true'
+        uses: actions/cache@v6
+        with:
+          path: |
+            node_modules/.courses/grades/*/selection/pdf
+            node_modules/.courses/grades/*/selection/images
+          key: preview-v2-${{ steps.courses.outputs.key }}
+          restore-keys: preview-v2-
+
+      - name: Préparer les cours, générer et vérifier la préversion
+        run: |
+          node .github/courses.mjs
+          pnpm generate
+          node .github/preview.mjs
+
+      - name: Mettre à jour la branche v2-pages
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.repository == 'Skyost/Cours-HD' && secrets.PERSONAL_ACCESS_TOKEN || github.token }}
+          COURSES_TOKEN: ${{ github.repository == 'Skyost/Cours-HD' && github.token || secrets.PERSONAL_ACCESS_TOKEN }}
+        run: |
+          # Les deux dépôts ont des files d’attente indépendantes.
+          gh auth setup-git
+          base=$(git -C .pages ls-remote --exit-code origin refs/heads/v2-pages | cut -f1)
+          site=$(gh api repos/Skyost/MesCoursDeMaths/git/ref/heads/refonte-v2 --jq .object.sha)
+          courses=$(GH_TOKEN="$COURSES_TOKEN" gh api repos/Skyost/Cours-HD/git/ref/heads/refonte-v2 --jq .object.sha)
+          if [[ "$site" != "$(git rev-parse HEAD)" || "$courses" != "$(git -C .courses rev-parse HEAD)" ]]; then
+            echo "Une nouvelle révision est déjà en cours de préparation."
+            exit 0
+          fi
+          echo "revision=$(jq -c . .output/public/_api/latest-commit.json)" >> "$GITHUB_OUTPUT"
+          rm -rf .pages/public
+          mv .output/public .pages/
+          cd .pages
+          git add -f -A public courses.key
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$(git write-tree)" -m "Préversion du site ${site:0:7} et des cours ${courses:0:7}.")
+          git push --force-with-lease="refs/heads/v2-pages:$base" origin "$commit:refs/heads/v2-pages"
+
+  deploy:
+    needs: preview
+    if: needs.preview.outputs.revision != ''
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Déclencher le déploiement Cloudflare Pages
+        env:
+          URL: https://mes-cours-de-maths-v2-deploy.skyost.workers.dev
+        run: |
+          token=$(curl -fsS -G "$ACTIONS_ID_TOKEN_REQUEST_URL" --data-urlencode "audience=$URL" \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" | jq -er .value)
+          echo "::add-mask::$token"
+          curl -fsS -X POST -H "Authorization: Bearer $token" "$URL"
+
+      - name: Vérifier les deux révisions en ligne
+        env:
+          REVISION: ${{ needs.preview.outputs.revision }}
+        run: |
+          url=https://v2.mes-cours-de-maths.fr/_api/latest-commit.json
+          for i in {1..30}; do
+            if curl -fsS "$url?run=$GITHUB_RUN_ID&attempt=$i" | jq -e --argjson expected "$REVISION" '. == $expected'; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "La préversion attendue n’est pas en ligne." >&2
+          exit 1

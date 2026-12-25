@@ -3,25 +3,18 @@ import StylelintPlugin from 'vite-plugin-stylelint'
 import eslintPlugin from '@nabla/vite-plugin-eslint'
 import siteMeta from './app/site/meta'
 
-// https://v3.nuxtjs.org/api/configuration/nuxt.config
+const preview = process.env.MATHS_PREVIEW === 'true'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    'nuxt-cname-generator',
-    '~/../modules/default-options-registerer',
-    '~/../modules/commit-sha-file-generator',
-    '~/../modules/content-downloader',
-    '~/../modules/latex-bundles-generator',
-    '~/../modules/latex-pdf-generator',
-    '~/../modules/latex-to-content',
+    ...preview ? [] : ['nuxt-cname-generator', '@nuxtjs/sitemap'],
+    '~/../modules/courses',
     '@bootstrap-vue-next/nuxt',
-    '@nuxt/fonts',
     'nuxt-link-checker',
-    '@nuxtjs/sitemap',
     '@nuxtjs/robots',
     '@nuxt/icon'
   ],
-
   ssr: true,
 
   app: {
@@ -32,23 +25,29 @@ export default defineNuxtConfig({
       },
       meta: [
         { name: 'description', content: siteMeta.description },
-        { name: 'theme-color', content: '#0d47a1' }
+        { name: 'theme-color', content: '#ffe76a' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+        { rel: 'icon', type: 'image/svg+xml', href: '/images/notebook.svg' }
       ]
     }
   },
 
   css: [
+    '@fontsource-variable/archivo',
+    '@fontsource/archivo-black',
     '~/assets/app.scss'
   ],
 
   site: {
-    url: siteMeta.url,
+    url: preview ? 'https://v2.mes-cours-de-maths.fr' : siteMeta.url,
+    indexable: !preview,
     name: siteMeta.title,
     trailingSlash: true
   },
+
+  // Register local modules explicitly.
+  dir: { modules: 'app/modules' },
 
   build: {
     transpile: ['bootstrap-vue-next']
@@ -64,8 +63,18 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-07-01',
 
   nitro: {
+    // TikZ's temporary files can be present in older exports. The production
+    // build still needs checksums to reuse unchanged documents on the next run.
+    ignore: [
+      '**/*.{tex,aux,log,fls,fdb_latexmk,synctex.gz}',
+      '**/.that-latex-lib',
+      '**/latex-tmp-*/**',
+      ...preview ? ['**/*.checksums'] : []
+    ],
     prerender: {
-      routes: ['/']
+      routes: ['/', '/a-propos/', '/cours/'],
+      // Both URL forms write to the same index.html. Render only the canonical one.
+      ignore: [/^\/(a-propos|cours)$/]
     }
   },
 
@@ -95,18 +104,6 @@ export default defineNuxtConfig({
     config: {
       stylistic: true
     }
-  },
-
-  fonts: {
-    provider: 'google',
-    defaults: {
-      weights: [400],
-      styles: ['normal']
-    },
-    families: [
-      { name: 'Montserrat', global: true },
-      { name: 'Raleway', global: true }
-    ]
   },
 
   icon: {

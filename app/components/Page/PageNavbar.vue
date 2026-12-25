@@ -1,84 +1,84 @@
 <script setup lang="ts">
-const theme = useTheme()
+import siteMeta from '~/site/meta'
 </script>
 
 <template>
-  <b-navbar
-    v-b-color-mode="'dark'"
-    class="page-navbar"
-    data-bs-theme="dark"
-    toggleable="lg"
-    :class="theme === 'light' ? 'bg-primary' : 'bg-black'"
-  >
-    <page-navbar-brand class="d-none d-lg-inline" />
-    <b-navbar-toggle target="page-navbar-collapse" />
-    <b-collapse
-      id="page-navbar-collapse"
-      is-nav
+  <header>
+    <nav
+      class="wrapper"
+      aria-label="Navigation principale"
     >
-      <b-navbar-nav class="ms-auto">
-        <b-nav-item
-          class="page-navbar-item"
-          to="/"
-          :active="$route.path === '/'"
+      <nuxt-link
+        class="brand"
+        to="/"
+        :aria-label="siteMeta.title"
+      >
+        <img
+          src="/images/notebook.svg"
+          width="42"
+          height="42"
+          alt=""
         >
-          <icon name="bi:house-door-fill" /> Accueil
-        </b-nav-item>
-        <b-nav-item
-          class="page-navbar-item"
-          to="/cours/"
-          :active="$route.path.startsWith('/cours')"
-        >
-          <icon name="bi:bookmark-fill" /> Accéder aux cours
-        </b-nav-item>
-      </b-navbar-nav>
-    </b-collapse>
-    <page-navbar-brand class="mobile-navbar-brand" />
-  </b-navbar>
+        <span>{{ siteMeta.title }}</span>
+      </nuxt-link>
+      <nuxt-link
+        class="action"
+        to="/cours/"
+      >
+        <icon name="bi:search" /> Cours
+      </nuxt-link>
+      <nuxt-link to="/a-propos/">À propos</nuxt-link>
+    </nav>
+  </header>
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/bootstrap-mixins';
-@import '@/assets/colors';
+header {
+  background: var(--paper);
+  border-bottom: 3px solid;
+}
 
-.page-navbar {
-  #page-navbar-collapse {
-    @include media-breakpoint-down(lg) {
-      .page-navbar-item {
-        background-color: darken($primary, 5%);
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 36px);
+  min-height: clamp(64px, 7vw, 78px);
+  font-weight: 650;
+}
 
-        &:first-child {
-          margin-top: 20px;
-        }
+a:not(.action) {
+  color: inherit;
+  text-decoration: none;
 
-        &:last-child {
-          margin-bottom: 20px;
-        }
-
-        :deep(a) {
-          padding: 10px;
-        }
-      }
-    }
-  }
-
-  .mobile-navbar-brand {
-    position: absolute;
-    top: var(--bs-navbar-padding-y);
-    right: var(--bs-navbar-padding-x);
-
-    @include media-breakpoint-up(lg) {
-      display: none;
-    }
+  &:hover {
+    text-decoration: underline;
   }
 }
 
-@include color-mode(dark) {
-  .page-navbar #page-navbar-collapse {
-    @include media-breakpoint-down(lg) {
-      .page-navbar-item {
-        background-color: $dark;
-      }
+.brand {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin-right: auto;
+  font: 400 clamp(18px, 2.1vw, 30px) / 1 var(--display);
+  letter-spacing: -0.06em;
+
+  img {
+    transform: rotate(-8deg);
+  }
+
+  @media (width <= 560px) {
+    gap: 6px;
+    max-width: 9em;
+
+    img {
+      width: 32px;
+    }
+  }
+
+  @media (width < 420px) {
+    span {
+      display: none;
     }
   }
 }

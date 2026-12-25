@@ -1,0 +1,24 @@
+\documentclass[tikz]{standalone}
+
+% Load all required packages for my graphics.
+\usepackage[fontspath={{latexDirectoryPath}/common/fonts/}]{{latexDirectoryPath}/common/common}
+\usepackage{{latexDirectoryPath}/common/tikzgeometry}
+\usepackage{{latexDirectoryPath}/common/functions}
+\usepackage{{latexDirectoryPath}/common/printable}
+\usepackage[image]{{latexDirectoryPath}/common/transformable}
+
+% Arrows.
+\tikzset{>={Latex[width=4pt]}}
+
+% Graphics path.
+{graphicsPath}
+
+% 1.3x scale.
+\tikzset{
+  every picture/.append style={scale=1.3, every node/.style={scale=1.3}}
+}
+
+\begin{document}
+  % Content.
+  {extractedContent}
+\end{document}

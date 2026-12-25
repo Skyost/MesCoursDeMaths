@@ -1,7 +1,7 @@
 /**
  * Represents a linked resource associated with a lesson.
  */
-interface LinkedResource {
+export interface LinkedResource {
   /**
    * The title of the linked resource.
    */
@@ -14,11 +14,6 @@ interface LinkedResource {
    * The URL pointing to the resource.
    */
   url: string
-  /**
-   * Whether the linked resource represents the current lesson.
-   * Only the first is taken into account.
-   */
-  isCurrentFile?: boolean
 }
 
 /**
@@ -45,6 +40,10 @@ export interface Lesson {
    * Title used for webpage search purposes.
    */
   pageTitleSearch: string
+  /**
+   * Optional PDF file associated with the lesson.
+   */
+  pdf?: string
 }
 
 /**
@@ -56,11 +55,12 @@ export interface LessonContent extends Lesson {
    */
   linkedResources: LinkedResource[]
   /**
-   * Optional PDF file associated with the lesson.
-   */
-  pdf?: string
-  /**
    * The main content or body of the lesson (in HTML format).
    */
   body: string
+}
+
+/** Chapter navigation extracted from the rendered lesson. */
+export interface LessonPage extends LessonContent {
+  sections: { id: string, title: string }[]
 }

@@ -9,7 +9,7 @@ export default withNuxt({
     'vue/no-v-html': 'off'
   }
 }).append({
-  files: ['modules/**/*.ts'],
+  files: ['modules/**/*.ts', 'generator/**/*.ts'],
   languageOptions: {
     parser: typescriptParser
   }

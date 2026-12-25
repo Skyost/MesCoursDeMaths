@@ -1,31 +1,15 @@
 <script setup lang="ts">
+const route = useRoute()
 const theme = useUpdateTheme()
 </script>
 
 <template>
   <Html :data-bs-theme="theme">
-    <nuxt-loading-indicator :color="theme === 'light' ? '#f2f4f6' : 'white'" />
+    <nuxt-loading-indicator color="#ff95c9" />
     <page-navbar />
-    <page-header />
-    <page-content>
+    <main :class="{ wrapper: !route.meta.fullWidth }">
       <slot />
-    </page-content>
-    <page-footer />
+    </main>
+    <page-footer :class="{ 'border-top-0': route.meta.fullWidth }" />
   </Html>
 </template>
-
-<style lang="scss">
-@import '@/assets/bootstrap-mixins';
-
-@include color-mode(light) {
-  body {
-    background-color: #f8f8f8;
-  }
-}
-
-@include color-mode(dark) {
-  body {
-    background-color: black;
-  }
-}
-</style>

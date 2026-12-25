@@ -1,217 +1,94 @@
 <script setup lang="ts">
-import html2canvas from 'html2canvas'
-
-withDefaults(defineProps<{
-  title: string
-  body: string
-  color?: string
-}>(), {
-  color: 'red'
-})
-
-const root = ref<HTMLElement | null>(null)
-const printButtons = ref<HTMLElement[]>([])
+defineProps<{ body: string }>()
 
 const route = useRoute()
+const root = useTemplateRef('root')
+const image = shallowRef<HTMLImageElement>()
+const open = ref(false)
 
-const { show } = useToggle('image-modal')
-const imageModalImage = ref<HTMLImageElement | null>(null)
-
-const setupDocument = () => {
-  const tables = root.value!.querySelectorAll<HTMLElement>('table')
-  for (const table of tables) {
-    table.classList.add('table', 'table-bordered', 'table-hover')
-    const parent = table.parentNode
-    const wrapper = document.createElement('div')
-    wrapper.classList.add('table-responsive')
-    parent!.replaceChild(wrapper, table)
-    wrapper.appendChild(table)
+const revealCorrection = () => {
+  if (!/^#correction-\d+$/.test(route.hash)) {
+    return
   }
-
-  const exercises = root.value!.querySelectorAll<HTMLElement>('.bubble-exercise')
-  let scrollCollapse
-  for (let i = 0; i < exercises.length; i++) {
-    const exercise = exercises[i]
-    const correction = exercise?.nextElementSibling
-    if (correction && correction.classList.contains('bubble-correction')) {
-      const id = `correction-${i + 1}`
-      const expanded = route.hash === `#${id}`
-      const details = document.createElement('details')
-      details.setAttribute('id', id)
-      details.innerHTML = correction.outerHTML
-      correction.parentNode?.insertBefore(details, correction)
-      correction.remove()
-      const summary = document.createElement('summary')
-      summary.classList.add('button-exercise', 'button-correction')
-      summary.textContent = 'Correction'
-      details.insertBefore(summary, details.firstChild)
-      if (expanded) {
-        details.setAttribute('open', 'true')
-        scrollCollapse = details
-      }
-      summary.addEventListener('click', (event) => {
-        if (details.hasAttribute('open')) {
-          event.preventDefault()
-          details.classList.add('closing')
-        }
-      })
-      details.addEventListener('animationend', (event) => {
-        if (event.animationName === 'close') {
-          details.removeAttribute('open')
-          details.classList.remove('closing')
-        }
-      })
-    }
-
-    const print = document.createElement('span')
-    print.classList.add('button-exercise')
-    print.classList.add('button-print')
-    print.onclick = async () => {
-      const canvas = await html2canvas(exercise!)
-      const newWindow = window.open()
-      if (newWindow) {
-        const img = newWindow.document.createElement('img')
-        img.src = canvas.toDataURL()
-        img.style.maxWidth = '100%'
-        newWindow.document.body.appendChild(img)
-        setTimeout(() => {
-          newWindow.print()
-          newWindow.close()
-        }, 100)
-      }
-    }
-    exercise!.parentNode?.insertBefore(print, exercise!.nextSibling)
-    printButtons.value.push(print)
-    exercise!.style.marginBottom = 'calc(1.6em + 1.5rem)'
-  }
-  if (scrollCollapse) {
-    scrollCollapse.scrollIntoView(true)
-  }
-  const images = root.value!.querySelectorAll<HTMLElement>('img')
-  for (const image of images) {
-    const alt = image.getAttribute('alt')
-    if (alt?.startsWith('tikzpicture-')) {
-      image.classList.add('tikz')
-    }
-    image.onclick = () => {
-      imageModalImage.value = image.cloneNode(true) as HTMLImageElement
-      show()
-    }
+  const details = root.value?.querySelector<HTMLDetailsElement>(route.hash)
+  if (details) {
+    details.open = true
+    details.scrollIntoView()
   }
 }
 
-onMounted(setupDocument)
+onMounted(revealCorrection)
+watch(() => route.hash, revealCorrection)
+
+// Delegate interactions so that each lesson only needs one set of listeners.
+const activate = (event: MouseEvent | KeyboardEvent) => {
+  const target = event.target
+  if (target instanceof HTMLImageElement && target.matches('[role="button"]')) {
+    event.preventDefault()
+    image.value = target
+    open.value = true
+  }
+  else if (event.type === 'click' && target instanceof HTMLElement) {
+    const exercise = target.closest('.print-exercise')?.previousElementSibling
+    if (exercise) {
+      exercise.classList.add('printing')
+      window.addEventListener('afterprint', () => exercise.classList.remove('printing'), { once: true })
+      window.print()
+    }
+  }
+}
 </script>
 
 <template>
-  <div
-    ref="root"
-    class="math-document"
-    :class="color"
-  >
-    <h1 v-html="title" />
+  <div class="math-document">
     <div
+      ref="root"
       class="math-document-content"
+      @click="activate"
+      @keydown.enter="activate"
+      @keydown.space="activate"
       v-html="body"
     />
-    <teleport
-      v-for="(button, index) in printButtons"
-      :key="index"
-      :to="button"
-    >
-      <icon
-        name="bi:printer-fill"
-        size="16"
-      /> Imprimer
-    </teleport>
     <b-modal
       id="image-modal"
-      title="Image"
+      v-model="open"
+      title="Figure"
+      header-close-label="Fermer"
       cancel-title="Fermer"
-      cancel-variant="secondary"
       size="xl"
     >
       <img
-        :alt="imageModalImage?.alt"
-        :src="imageModalImage?.src"
-        :style="imageModalImage?.getAttribute('style')"
+        v-if="image"
+        :src="image.src"
+        :alt="image.alt"
       >
       <template #ok>
-        <b-button
-          variant="primary"
-          :href="imageModalImage?.src"
+        <a
+          class="action"
+          :href="image?.src"
           download
-        >
-          Télécharger l'image
-        </b-button>
+        >Télécharger l’image</a>
       </template>
     </b-modal>
   </div>
 </template>
 
 <style lang="scss">
-@import '@/assets/bootstrap-mixins';
-@import '@/assets/colors';
 @import 'katex/dist/katex.min.css';
-
-@mixin bubble-style($text, $backgroundColor, $titleColor) {
-  position: relative;
-  width: 100%;
-  background-color: $backgroundColor;
-  border: 0 solid $titleColor;
-  border-left-width: 6px;
-  padding: calc(20px + 0.6em + 4px) 20px calc(20px - 1rem);
-  margin-bottom: 1.5rem;
-  transition: background-color 200ms;
-  overflow-x: auto;
-
-  h4 {
-    color: $titleColor;
-  }
-
-  ul li::marker,
-  ol li::marker {
-    color: $titleColor;
-  }
-
-  &:hover {
-    background-color: darken($backgroundColor, 2%);
-  }
-
-  &::before {
-    content: $text;
-    position: absolute;
-    top: 0;
-    left: -5px;
-    background-color: $titleColor;
-    color: white;
-    font-size: 0.6em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-  }
-}
 
 #image-modal .modal-body {
   text-align: center;
-  overflow-x: auto;
-  background-color: white;
+  background: white;
+
+  img {
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+  }
 }
 
 .math-document {
-  counter-reset: headline-2 headline-3 exercise;
-
-  h1 {
-    border-bottom: none;
-    margin-bottom: 0;
-
-    &::after {
-      display: block;
-      content: '';
-      width: 60px;
-      height: 5px;
-      margin: 10px 0 15px;
-    }
-  }
+  counter-reset: chapter;
 
   .math-document-content {
     .doctitle,
@@ -220,57 +97,66 @@ onMounted(setupDocument)
     }
 
     h2 {
-      color: #1c567d;
-      padding-bottom: 0.2em;
-      margin-bottom: 0.75em;
-      counter-increment: headline-2;
-      counter-set: headline-3 0;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin: 38px 0 28px;
+      font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+      scroll-margin: 24px;
+      counter-increment: chapter;
+      counter-reset: subsection;
 
       &::before {
-        content: counter(headline-2, upper-roman) ' - ';
+        content: counter(chapter, upper-roman);
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 2em;
+        height: 2em;
+        border: 2px solid;
+        border-radius: 50%;
+        color: var(--ink);
+        background-color: var(--lemon);
+        box-shadow: 3px 3px;
+        font-size: 0.6em;
       }
     }
 
     h3 {
-      color: #2980b9;
-      border-bottom: 1px solid #d7d7d7;
-      margin-bottom: 0.75em;
-      counter-increment: headline-3;
+      font-size: 1.35rem;
+      margin: 25px 0;
+      counter-increment: subsection;
 
       &::before {
-        content: counter(headline-3) '. ';
+        content: counter(subsection) '. ';
       }
-    }
-
-    h4 {
-      border-bottom: none !important;
-      margin-bottom: 0 !important;
     }
 
     img {
       max-width: 100%;
+      height: auto;
     }
 
-    .table {
-      background-color: white;
-
-      td {
-        height: 2.5em;
-      }
+    img[role='button'] {
+      cursor: zoom-in;
     }
 
-    .button-exercise {
-      font-size: 0.8em;
-      margin-top: calc(-1.6em - 1.5rem);
-      cursor: pointer;
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
 
-      &.button-correction {
-        float: left;
-      }
+    td, th {
+      padding: 6px;
+      border: 1px solid;
+    }
 
-      &.button-print {
-        float: right;
-      }
+    .katex-display {
+      overflow: auto hidden;
+      padding-block: 4px;
     }
 
     .src,
@@ -337,26 +223,6 @@ onMounted(setupDocument)
       vertical-align: top;
     }
 
-    details[id^='correction'] {
-      &[open] > *:not(summary) {
-        animation: open 0.5s;
-      }
-
-      &.closing > *:not(summary) {
-        animation: close 0.25s !important;
-      }
-
-      @keyframes open {
-        0% { opacity: 0 }
-        100% { opacity: 1 }
-      }
-
-      @keyframes close {
-        0% { opacity: 1 }
-        100% { opacity: 0 }
-      }
-    }
-
     .center {
       text-align: center;
     }
@@ -366,6 +232,8 @@ onMounted(setupDocument)
     }
 
     .col {
+      min-width: 0;
+
       --column-size: 0.5;
 
       display: flex;
@@ -389,84 +257,159 @@ onMounted(setupDocument)
     }
   }
 
-  &.red h1::after {
-    background-color: $red;
+  [class^='bubble-'] {
+    // Limit horizontal scrolling to wide content (tables and long equalities).
+    > :is(p, ul, ol, figure) {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    background-color: var(--paper);
+    margin-block: 30px;
+    border: 2px solid;
+    border-radius: 3px;
+    padding: 0 18px 14px;
+    display: flow-root;
+    overflow-wrap: anywhere;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    > :is(.row, .text-center, .center, .framed) {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
   }
 
-  &.blue h1::after {
-    background-color: $blue;
-  }
+  .box-title {
+    width: fit-content;
+    border: 2px solid;
+    padding: 0.25em 0.6em;
+    font: 400 0.95rem/1.3 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    background-color: var(--label, var(--lemon));
+    margin: -1.05em 0 0.85em -5px;
 
-  &.teal h1::after {
-    background-color: $teal;
-  }
-
-  &.amber h1::after {
-    background-color: $yellow;
-  }
-
-  &.pink h1::after {
-    background-color: $pink;
-  }
-
-  &.indigo h1::after {
-    background-color: $indigo;
-  }
-}
-
-.bubble-objectives {
-  @include bubble-style('👌 Objectifs', #fceae9, #e74c3c);
-}
-
-.bubble-remember {
-  @include bubble-style('👀 À retenir', #ebf3fb, #3583d6);
-}
-
-.bubble-example {
-  @include bubble-style('💡 Exemple', #dcf3d8, #26a65b);
-}
-
-.bubble-exercise {
-  counter-increment: exercise;
-
-  @include bubble-style('📝 Exercice ' counter(exercise), #e0f2f1, #009688);
-}
-
-.bubble-information {
-  @include bubble-style('☝ Information', #fce4ec, #e91e63);
-}
-
-.bubble-correction {
-  @include bubble-style('✔ Correction de l\'exercice ' counter(exercise), #e8eaf6, #3f51b5);
-}
-
-@include color-mode(dark) {
-  .bubble-objectives,
-  .bubble-remember,
-  .bubble-example,
-  .bubble-exercise,
-  .bubble-information,
-  .bubble-correction {
-    background-color: $dark;
-
-    &:hover {
-      background-color: darken($dark, 2%);
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 2.9em;
+      height: 2.45em;
+      margin: -0.85em 0.28em -0.74em -1.65em;
+      background: var(--character) center / contain no-repeat;
     }
   }
 
-  .math-document {
-    h2 {
-      color: var(--bs-headings-color);
-    }
+  .bubble-objectives .box-title::before, .bubble-information .box-title::before {
+    content: '◎';
+    width: auto;
+    height: auto;
+    margin: 0 0.45em 0 0;
+    background: none;
+  }
 
-    h3 {
-      color: var(--bs-headings-color);
-      border-bottom: 1px solid rgb(255 255 255 / 15%);
+  .bubble-information {
+    --label: var(--pink);
+
+    border-radius: 10px;
+
+    .box-title::before {
+      content: 'ⓘ';
     }
   }
 
-  img.tikz {
-    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.1);
+  .bubble-example {
+    --label: var(--lilac);
+    --character: url('/images/lou.svg');
+  }
+
+  .bubble-remember {
+    --label: var(--sky);
+    --character: url('/images/memo.svg');
+
+    box-shadow: 4px 4px;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: 22px;
+      height: 22px;
+      background: repeating-linear-gradient(45deg, transparent 0 3px, currentcolor 3px 5px);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+  }
+
+  .bubble-exercise {
+    --label: var(--mint);
+    --character: url('/images/delta.svg');
+
+    margin-bottom: 8px;
+  }
+
+  .print-exercise {
+    float: right;
+    border: none;
+    text-decoration: underline;
+    background: none;
+    font-size: 0.88em;
+    padding-block: 6px;
+  }
+
+  details {
+    scroll-margin: 24px;
+    margin-bottom: 36px;
+
+    summary {
+      font-weight: 650;
+      font-size: 0.88em;
+      background: var(--mint);
+      border: 2px solid;
+      color: var(--ink);
+      box-shadow: 2px 2px;
+      padding: 4px 10px;
+      width: fit-content;
+    }
+
+    &[open] summary {
+      background: var(--lemon);
+    }
+
+    .bubble-correction {
+      border-style: dashed;
+      margin-top: 12px;
+      padding-top: 14px;
+    }
+  }
+}
+
+[data-bs-theme='dark'] .math-document img.tikz {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+// Keep text and vector figures sharp, including multi-page exercises.
+@media print {
+  body:has(.printing) {
+    *:not(:has(.printing), .printing, .printing *) {
+      display: none !important;
+    }
+
+    .chapter {
+      display: block;
+    }
+
+    .printing {
+      background: white;
+      color: black;
+
+      img.tikz {
+        filter: none;
+      }
+    }
   }
 }
 </style>

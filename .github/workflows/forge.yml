@@ -1,0 +1,44 @@
+name: Miroir sur La Forge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  mirror:
+    if: >-
+      github.repository == 'Skyost/MesCoursDeMaths' &&
+      github.ref == 'refs/heads/main' && !github.event.deleted &&
+      vars.FORGE_PROJECT != ''
+    concurrency:
+      group: forge-main
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer uniquement l’historique de main
+        # Relire la tête de main évite de republier un ancien commit lors d’une relance.
+        run: |
+          git clone --bare --single-branch --no-tags --branch main \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" site.git
+
+      - name: Synchroniser main sur La Forge
+        env:
+          FORGE_PROJECT: ${{ vars.FORGE_PROJECT }}
+          FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
+        run: |
+          : "${FORGE_TOKEN:?Le secret Actions FORGE_TOKEN est manquant.}"
+
+          # Git demande le jeton à ce script sans l’inscrire dans l’URL ni sur disque.
+          export GIT_ASKPASS="$RUNNER_TEMP/forge-askpass"
+          cat > "$GIT_ASKPASS" <<'EOF'
+          #!/bin/sh
+          printf '%s\n' "$FORGE_TOKEN"
+          EOF
+          chmod 700 "$GIT_ASKPASS"
+
+          git -C site.git -c http.followRedirects=false push \
+            "https://oauth2@forge.apps.education.fr/$FORGE_PROJECT.git" refs/heads/main:refs/heads/main

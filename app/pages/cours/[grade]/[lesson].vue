@@ -1,131 +1,99 @@
-<script lang="ts">
-import type { Grade, Lesson, LessonContent } from '~/types'
-import { getLessonRoute, getGradeRoute } from '~/site/lessons'
-
-export const lessonNavigationEntry = (grade: Grade, lesson: Lesson) => {
-  return {
-    title: lesson.pageTitle,
-    to: getLessonRoute(grade, lesson),
-    depth: 1
-  }
-}
-</script>
-
 <script setup lang="ts">
-import { gradesNavigationEntry } from '~/pages/cours/index.vue'
-import { gradeNavigationEntry } from '~/pages/cours/[grade]/index.vue'
-import Control from '~/components/Controls/Control.vue'
+import type { Grade, LessonPage } from '~/types'
+import { getGradeRoute } from '~/site/lessons'
 
 const route = useRoute()
+const base = `/_api/latex/${route.params.grade}/`
+const [gradeQuery, lessonQuery] = await Promise.all([
+  useFetch<Grade>(base),
+  useFetch<LessonPage>(`${base}${route.params.lesson}/`)
+])
+const { data: grade, error: gradeError } = gradeQuery
+const { data: lesson, error: lessonError } = lessonQuery
 
-const { data: grade, status: gradeStatus, error: gradeError } = await useFetch<Grade>(`/_api/latex/${route.params.grade}/`)
-const { data: lessonContent, status: lessonStatus, error: lessonError } = await useFetch<LessonContent>(`/_api/latex/${route.params.grade}/${route.params.lesson}/`)
-
-useNavigationEntry(gradesNavigationEntry)
-const onMathDocumentMounted = () => {
-  if (!grade.value || !lessonContent.value) {
-    return
-  }
-  useNavigationEntry(gradeNavigationEntry(grade.value))
-  useNavigationEntry(lessonNavigationEntry(grade.value, lessonContent.value))
-}
-
-const title = computed(() => grade.value && lessonContent.value ? `${grade.value.name} > ${lessonContent.value.pageTitle}` : 'Affichage d\'un cours')
+const title = computed(() => grade.value && lesson.value ? `${grade.value.name} › ${lesson.value.pageTitle}` : 'Affichage d’un cours')
 usePageHead({ title })
-
-const linkedResourcesGroups = computed(() => {
-  if (grade.value && lessonContent.value) {
-    return Array.from(new Set(lessonContent.value.linkedResources.map(resource => resource.group))).sort()
-  }
-  return []
-})
 </script>
 
 <template>
   <div>
-    <div v-if="gradeStatus === 'pending' || lessonStatus === 'pending'">
-      <spinner />
-    </div>
-    <div v-else-if="grade && lessonContent">
-      <controls>
-        <controls-section>
-          <controls-section-title />
-          <control
-            :to="getGradeRoute(grade)"
-            text="Retourner à la liste des cours"
-          />
-          <control
-            :href="lessonContent.pdf"
-            text="Télécharger le PDF"
-            icon-id="bi:file-earmark-pdf-fill"
-          />
-        </controls-section>
-        <controls-section v-if="lessonContent.linkedResources.length > 0">
-          <controls-section-title
-            icon-id="bi:paperclip"
-            title="Ressources associées"
-          />
-          <template
-            v-for="(linkedResourcesGroup, index) in linkedResourcesGroups"
-            :key="`linked-resources-${index}`"
+    <article
+      v-if="grade && lesson"
+      :data-grade="grade.id"
+    >
+      <nuxt-link
+        :to="getGradeRoute(grade)"
+        class="tag"
+      >{{ grade.name }}</nuxt-link>
+      <span class="ms-2">/ Chapitre {{ lesson.number }}</span>
+      <header>
+        <h1>
+          <img
+            src="/images/chapter.svg"
+            width="74"
+            height="66"
+            alt=""
           >
-            <span
-              v-if="linkedResourcesGroup"
-              class="linked-resource-group"
-            >
-              {{ linkedResourcesGroup }}
-            </span>
-            <control
-              v-for="resource in lessonContent.linkedResources.filter(resource => resource.group === linkedResourcesGroup)"
-              :key="resource.url"
-              :href="resource.url"
-              :icon-id="resource.url.endsWith('.pdf') ? 'bi:file-earmark-pdf-fill' : 'bi:file-earmark-text-fill'"
-              :text="resource.title"
-            />
-          </template>
-        </controls-section>
-      </controls>
-      <main>
-        <math-document
-          :title="lessonContent.name"
-          :color="grade.color"
-          :body="lessonContent.body"
-          @vue:mounted="onMathDocumentMounted"
+          {{ lesson.name }}
+        </h1>
+        <lesson-pdf
+          v-if="lesson.pdf"
+          :pdf="lesson.pdf"
         />
-      </main>
-    </div>
-    <div v-else>
-      <error-display
-        :change-title="true"
-        :error="gradeError ?? lessonError ?? 404"
-      />
-    </div>
+      </header>
+      <div class="chapter">
+        <lesson-resources :lesson="lesson" />
+        <math-document :body="lesson.body" />
+      </div>
+    </article>
+    <error-display
+      v-else-if="gradeError || lessonError"
+      :change-title="true"
+      :error="gradeError ?? lessonError"
+    />
+    <spinner v-else />
   </div>
 </template>
 
-<style lang="scss">
-.lesson-control-buttons {
+<style lang="scss" scoped>
+header {
   display: flex;
-  flex-flow: row wrap;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-bottom: 1rem;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 42px;
+}
 
-  .title {
-    flex-basis: 100%;
-    text-align: right;
-    font-size: 0.8em;
-    margin-bottom: 4px;
-  }
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: clamp(1.7rem, 3.9vw, 3.6rem);
 
-  &:last-of-type {
-    margin-bottom: 24px;
+  img {
+    width: 1.5em;
+    height: auto;
   }
 }
 
-.linked-resource-group {
-  flex-basis: 100%;
-  text-align: right;
-  font-size: 0.6em;
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 21%) minmax(0, 1fr);
+  gap: 6%;
+  align-items: start;
+}
+
+@media (width <= 850px) {
+  header {
+    margin-bottom: 24px;
+  }
+
+  .chapter {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
 }
 </style>
